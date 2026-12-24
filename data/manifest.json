@@ -1,0 +1,110 @@
+{
+  "manifest_schema_version": "1.0.0",
+  "repository": "nested-black-hole-cosmology",
+  "generated": "2026-12-24",
+  "hash_algorithm": "sha256",
+  "validation": "python scripts/validate_manifest.py (also run in GitHub Actions CI)",
+  "data_tier_definitions": {
+    "raw": "Primary observational / experimental records as distributed by the source archive.",
+    "summary": "Derived, aggregated, or solver-generated values (not primary records).",
+    "config": "Reproduction / configuration inputs.",
+    "metadata": "Descriptive documentation about data access.",
+    "code": "Solver or verification source whose embedded constants are provenance inputs.",
+    "figure": "Committed vector figure generated from the solvers."
+  },
+  "notes": [
+    "This repository contains no external observational dataset files: all numerical inputs are constants embedded in the solver sources, and comparisons use published summary values.",
+    "data_tier: no entry is raw observational data.",
+    "Validity boundary: covariant perturbation theory of the interior FLRW matching is not implemented; archival preprint / working repository."
+  ],
+  "files": [
+    {
+      "path": "entropy_ledger_calculator.py",
+      "sha256": "be02bb19ac3c86cfd582c3e433588ebe4ed01d011ea870223804c57c3270a2eb",
+      "bytes": 3415,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Bekenstein-Hawking entropy ledger and host-mass inversion; embeds the reference constants."
+    },
+    {
+      "path": "lqc_bounce_solver.py",
+      "sha256": "81204c61ef4a50d9b89b4a3f91dcbbb042cacdd543a95917fb2fc9d877e5ef58",
+      "bytes": 4998,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Loop-quantum-cosmology non-singular bounce solver."
+    },
+    {
+      "path": "bianchi_shear_integrator.py",
+      "sha256": "56df1a389ec5a8a77e3b6c4b40a125c33a86b33305830471f92f151e43275e6f",
+      "bytes": 4121,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Bianchi IX shear isotropization integrator."
+    },
+    {
+      "path": "cmb_lowl_deficit_model.py",
+      "sha256": "f45ce9ca7951cd237156037e6e2125a6794d4ba75adfb6cd728c74570cfd7758",
+      "bytes": 2513,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Phenomenological CMB low-ell deficit mapping (alpha_2 = 0.45, alpha_3 = 0.28)."
+    },
+    {
+      "path": "expansion_rate_h0_diagnostic.py",
+      "sha256": "a80edca1b4c267405a259ffc9131115725980abae2e105c76266d00f22712336",
+      "bytes": 2170,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Expansion-rate / H0 diagnostic."
+    },
+    {
+      "path": "observational_bounds_check.py",
+      "sha256": "b119be4787e0f067b15b7515e9e7b1cb3f5cfb7a1ea18a96522a83dff210b9bc",
+      "bytes": 2699,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Observational bounds check against literature summary values."
+    },
+    {
+      "path": "novel_coupling_analysis.py",
+      "sha256": "86b4c35795c652e600e2c7317b19a2705d5d64fffa46cc851639f5b3746fb060",
+      "bytes": 2983,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Coupling analysis."
+    },
+    {
+      "path": "figures/fig1_entropy_ledger_host_bounds.svg",
+      "sha256": "22d96590026c87c4ff3ea401281293c9b9a1cc0944945f39d0cae76d757b0d00",
+      "bytes": 155046,
+      "dataset_version": "v2.0.0",
+      "data_tier": "figure",
+      "description": "Figure 1 vector output."
+    },
+    {
+      "path": "figures/fig2_lqc_quantum_bounce.svg",
+      "sha256": "f5ca17cf5b7ea64259460af7906ae57da63f7569fba75da042a81f5b2ae2da17",
+      "bytes": 151076,
+      "dataset_version": "v2.0.0",
+      "data_tier": "figure",
+      "description": "Figure 2 vector output."
+    },
+    {
+      "path": "figures/fig3_bianchi_shear_cmb_deficit.svg",
+      "sha256": "0292a8526777d2c0a9bd9ae0ec836a220cd4f0f31e86b092f4d3db3b0e333cb4",
+      "bytes": 143971,
+      "dataset_version": "v2.0.0",
+      "data_tier": "figure",
+      "description": "Figure 3 vector output."
+    },
+    {
+      "path": "figures/fig4_curvature_desi_hawking_stability.svg",
+      "sha256": "3f65ec5253c5dae0920150ec5d83397b85022edff6895f1203e376d410d01a5a",
+      "bytes": 171518,
+      "dataset_version": "v2.0.0",
+      "data_tier": "figure",
+      "description": "Figure 4 vector output."
+    }
+  ]
+}

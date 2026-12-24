@@ -12,6 +12,12 @@
 
 ---
 
+## Scope & Status (Compliance Pass, 2026-12-24)
+
+> **Tier 3 — Archival Preprint / Working Repository.** Validity boundaries: (1) no covariant perturbation theory of the interior FLRW matching is implemented, which would be required before any *CQG* submission; (2) the CMB low-ℓ coupling is phenomenological (no CLASS/CAMB Boltzmann integration); (3) this repository contains no raw observational datasets — numerical inputs are constants embedded in the solver sources, checksummed in [`data/manifest.json`](data/manifest.json).
+
+> **Licensing:** Source code (Python, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under MIT.
+
 ## Executive Abstract
 
 This repository provides the open-source numerical ODE solvers, thermodynamic calculators, observational forecast evaluators, publication figure generators, and LaTeX/PDF manuscript artifacts for **Nested Black Hole Cosmology**. We match a closed ($k=+1$) Friedmann–Lemaître–Robertson–Walker (FLRW) interior across a zero-stress Oppenheimer–Snyder (OS) boundary ($S_{ij} equiv 0$) to an exterior Schwarzschild host black hole ($M_{mathrm{ext}} ge 5.44 	imes 10^{13},M_odot$, Egan & Lineweaver 2010 asymmetric range $[3.65, 7.63]	imes 10^{13},M_odot$). At this mass scale, the mean horizon entry density is $ar{
@@ -121,3 +127,9 @@ ho_c$.
 3. **Model Taxonomy:** Gaztañaga (2022, `doi:10.3390/sym14091849`) is classified accurately as a *Black Hole Universe (BHU)* rather than a traversable wormhole.
 
 See [`CHANGELOG.md`](CHANGELOG.md) for the complete v2.0.0 peer-review revision log.
+
+Compliance checks:
+
+```bash
+python scripts/validate_manifest.py     # validate data/manifest.json schema, data_tier labels and SHA-256 checksums
+```

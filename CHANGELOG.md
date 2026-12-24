@@ -1,5 +1,12 @@
 # Changelog
 
+## Compliance Pass — 2026-12-24 (GitHub Repository Compliance Checklist)
+
+- Added Tier 3 Archival Preprint Scope & Status banner with validity boundaries and code vs. prose/figures licensing note.
+- Added `data/manifest.json` (SHA-256 provenance of solver sources and vector figures; no raw observational data in repo) and `scripts/validate_manifest.py`.
+- CI: `pytest -v` -> `python -m pytest -v`, plus manifest validation step; added `.gitignore`.
+
+
 All notable changes to **Nested Black Hole Cosmology** are documented in this file.
 
 ## [v2.0.0-peer-review-fixes] - 2026-12-23
