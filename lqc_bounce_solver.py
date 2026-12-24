@@ -17,7 +17,7 @@ from scipy.integrate import solve_ivp
 G = 6.67430e-11          # Gravitational constant (m^3 kg^-1 s^-2)
 hbar = 1.054571817e-34   # Reduced Planck constant (J s)
 c = 2.99792458e8         # Speed of light (m/s)
-gamma = 0.237538         # Barbero-Immirzi parameter (LQG state counting)
+gamma = 0.237532958      # Barbero-Immirzi parameter (Meissner 2004, CQG 21, 5245)
 Lambda = 1.1056e-52      # Cosmological constant (m^-2)
 
 # Planck Density & Critical LQC Bounce Density (Eq. 5)

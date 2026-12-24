@@ -44,7 +44,7 @@
 \begin{abstract}
 \noindent This paper establishes a mathematically self-consistent framework for scale-invariant nested cosmology in which an expanding cosmological domain exists as the interior of a black hole within an exterior host spacetime. Utilizing the Oppenheimer--Snyder (OS) solution for gravitational dust collapse, the interior is matched to an exterior Schwarzschild spacetime across the event horizon boundary $\Sigma$ via Darmois--Israel junction conditions, proving that zero surface pressure shells ($S_{ij} \equiv 0$) emerge naturally. At ultra-large host black hole mass scale ($M_{\text{ext}} \ge 5.4 \times 10^{13} \, M_\odot$), the mean mass density inside the event horizon at entry drops to $\bar{\rho}_{\text{horizon}} \approx 6.24 \times 10^{-9} \text{ kg/m}^3$ (over eight orders of magnitude less dense than air), physically justifying pressureless collapse ($P/\rho c^2 \ll 1$) as an exact asymptotic limit. Singularity avoidance is achieved via Loop Quantum Cosmology (LQC) effective dynamics, where repulsive negative quantum pressure regularizes the collapse at critical density $\rho_c \approx 0.41 \rho_{\text{Pl}} \approx 2.11 \times 10^{96} \text{ kg/m}^3$, driving a non-singular quantum bounce into an expanding closed Friedmann--Lema\'itre--Robertson--Walker (FLRW) interior.
 
-We clarify the continuous nucleation mechanism during collapse, evaluate the formation plausibility of ultra-massive host black holes ($M_{\text{ext}} \ge 5.4 \times 10^{13} \, M_\odot$) via primordial collapse channels, and expand the quantum gravity information paradox resolution through inter-tier holographic entanglement across the boundary horizon. By extending Wald's cosmic no-hair theorem, exponential shear decay ($\sigma^2/H^2 \propto e^{-3Ht}$) demonstrates that positive vacuum energy ($\Lambda > 0$) is dynamically required for spatial isotropization down to CMB precision ($\sigma_{\text{rec}}/H_{\text{rec}} < 10^{-5}$). Combining the Bekenstein--Hawking area law across generational event horizons ($S_{\text{int}} \le S_{\text{ext}}$) with the empirical supermassive black hole entropy ledger ($S_{\text{int}} \sim 3.1 \times 10^{104} k_{\text{B}}$), we derive the exact mass lower bound $M_{\text{ext}} = \frac{1}{2}\sqrt{\frac{S_{\text{int}}\hbar c}{\pi k_{\text{B}} G}} \ge 5.4 \times 10^{13} \, M_\odot$. We quantify the CMB low-$\ell$ ($\ell=2,3$) temperature power suppression ($\Delta C_\ell / C_\ell \sim -0.05 \text{ to } -0.15$) as a function of host dimensionless rotation $a/M$, and position the framework rigorously relative to competing cosmological models (Smolin's fecund universes, Pop\l awski's Einstein--Cartan torsion bounces, and traversable wormhole cosmologies).
+We clarify the continuous nucleation mechanism during collapse, evaluate the formation plausibility of ultra-massive host black holes ($M_{\text{ext}} \ge 5.4 \times 10^{13} \, M_\odot$) via primordial collapse channels, and expand the quantum gravity information paradox resolution through inter-tier holographic entanglement across the boundary horizon. By extending Wald's cosmic no-hair theorem, exponential shear decay ($\sigma^2/H^2 \propto e^{-6 H_\Lambda t}$) demonstrates that positive vacuum energy ($\Lambda > 0$) is dynamically required for spatial isotropization down to CMB precision ($\sigma_{\text{rec}}/H_{\text{rec}} < 10^{-5}$). Combining the Bekenstein--Hawking area law across generational event horizons ($S_{\text{int}} \le S_{\text{ext}}$) with the empirical supermassive black hole entropy ledger ($S_{\text{int}} \sim 3.1 \times 10^{104} k_{\text{B}}$), we derive the exact mass lower bound $M_{\text{ext}} = \frac{1}{2}\sqrt{\frac{S_{\text{int}}\hbar c}{\pi k_{\text{B}} G}} \ge 5.4 \times 10^{13} \, M_\odot$. We quantify the CMB low-$\ell$ ($\ell=2,3$) temperature power suppression ($\Delta C_\ell / C_\ell \sim -0.05 \text{ to } -0.15$) as a function of host dimensionless rotation $a/M$, and position the framework rigorously relative to competing cosmological models (Smolin's fecund universes, Pop\l awski's Einstein--Cartan torsion bounces, and Gazta\~naga's Black Hole Universe).
 \end{abstract}
 
 \textbf{Keywords:} black hole cosmology, Oppenheimer--Snyder collapse, Darmois--Israel junction conditions, Loop Quantum Cosmology, Wald no-hair theorem, Bekenstein--Hawking entropy, CMB low-$\ell$ anomalies, spatial curvature, quantum information preservation
@@ -120,9 +120,9 @@ In Loop Quantum Cosmology (LQC), quantum geometry corrections replace the classi
 \begin{equation}\label{eq:lqc_friedmann}
     H^2 = \frac{8\pi G}{3}\rho \left(1 - \frac{\rho}{\rho_c}\right) + \frac{\Lambda c^2}{3} - \frac{k c^2}{a^2},
 \end{equation}
-where the critical bounce density is determined by the Barbero--Immirzi parameter $\gamma \approx 0.237538$ (from LQG state counting):
+where the critical bounce density is determined by the Barbero--Immirzi parameter $\gamma \approx 0.237532958$ (exact Meissner 2004 LQG state-counting value \cite{meissner2004}):
 \begin{equation}\label{eq:critical_density}
-    \rho_c = \frac{\sqrt{3}}{16\pi^2 \gamma^3 G^2 \hbar} c^5 \approx 0.41 \, \rho_{\text{Pl}} \approx 2.11 \times 10^{96} \text{ kg/m}^3.
+    \rho_c = \frac{\sqrt{3}}{32\pi^2 \gamma^3 G^2 \hbar} c^5 \approx 0.41 \, \rho_{\text{Pl}} \approx 2.11 \times 10^{96} \text{ kg/m}^3.
 \end{equation}
 
 \subsection{Local Mini-Superspace Isometry \& Information Bounds}\label{sec:minisuperspace}
@@ -137,9 +137,9 @@ Under the Bekenstein information bound ($S_{\text{ext}} \le A_{\text{ext}}/4l_{\
 \subsection{Null Energy Condition (NEC) Violation \& Shear Stability}\label{sec:nec_shear}
 At Planckian densities ($\rho \to \rho_c$), effective negative quantum pressure:
 \begin{equation}\label{eq:quantum_pressure}
-    P_{\text{quantum}} = -\rho c^2 \left(1 - \frac{2\rho}{\rho_c}\right)
+    P_{\mathrm{eff}} = -\frac{\rho^2}{\rho_c} c^2
 \end{equation}
-induces a controlled Null Energy Condition violation ($P_{\text{eff}} + \rho_{\text{eff}} c^2 < 0$), reversing contraction into expansion. Near the bounce, repulsive quantum pressure scales as $\rho^2 \propto a^{-6}$, dominating over anisotropic Bianchi IX shear ($\sigma^2 \propto a^{-6}$) for initial shear bounds $\sigma_0^2 < \rho_c$, arresting chaotic Belinski--Khalatnikov--Lifshitz (BKL) oscillations \cite{corichi2012}.
+induces a controlled Null Energy Condition violation ($P_{\mathrm{eff}} + \rho_{\mathrm{eff}} c^2 = \rho c^2 (1 - 2\rho/\rho_c) < 0$ for $\rho > \rho_c/2$), reversing contraction into expansion. Near the bounce, repulsive quantum pressure scales as $\rho^2 \propto a^{-6}$, dominating over anisotropic Bianchi IX shear ($\sigma^2 \propto a^{-6}$) for initial shear bounds $\sigma_0^2 < \rho_c$, arresting chaotic Belinski--Khalatnikov--Lifshitz (BKL) oscillations \cite{corichi2012}.
 
 \subsection{Expansion of the Quantum Gravity Information Paradox Resolution}\label{sec:info_paradox}
 The black hole information loss paradox is a central concern for quantum gravity reviewers. In our framework, information continuity across generational boundaries is guaranteed by two complementary mechanisms:
@@ -157,7 +157,7 @@ The black hole information loss paradox is a central concern for quantum gravity
 \subsection{Wald Shear Isotropization \& Asymptotic $\Lambda > 0$ Attractor}\label{sec:wald_theorem}
 Under Wald's cosmic no-hair theorem \cite{wald1983}, spatial shear anisotropies $\sigma^2$ in expanding spacetimes decay exponentially in the presence of positive vacuum energy ($\Lambda > 0$):
 \begin{equation}\label{eq:shear_decay}
-    \frac{\sigma^2}{H^2} \propto e^{-3 H_\Lambda t}.
+    \frac{\sigma^2}{H^2} \propto e^{-6 H_\Lambda t}.
 \end{equation}
 Isotropizing initial collapse shear down to observed CMB precision ($\sigma_{\text{rec}}/H_{\text{rec}} < 10^{-5}$) dynamically requires $\Lambda > 0$, deriving dark energy as a physical necessity for homogeneous expansion. Positive vacuum energy serves as the late-time asymptotic de Sitter attractor ($w \equiv -1$).
 
@@ -179,7 +179,7 @@ Setting $S_{\text{ext}} \ge S_{\text{int}}$ and isolating $M_{\text{ext}}$ yield
 \begin{equation}\label{eq:parent_bound}
     M_{\text{ext}} = \frac{1}{2}\sqrt{\frac{S_{\text{int}} \hbar c}{\pi k_{\text{B}} G}} \ge 5.4 \times 10^{13} \, M_\odot,
 \end{equation}
-where the empirical universe entropy ledger ($S_{\text{int}} \sim 3.1 \times 10^{104} k_{\text{B}}$) is dominated by supermassive black holes (Table~\ref{table:entropy_ledger}) \cite{egan2010}.
+where the empirical universe entropy ledger ($S_{\text{int}} = 3.1^{+3.0}_{-1.7} \times 10^{104} k_{\text{B}}$) is dominated by supermassive black holes (Table~\ref{table:entropy_ledger}) \cite{egan2010}. Propagating the asymmetric Egan--Lineweaver SMBH entropy uncertainties yields $M_{\text{ext}} = 5.44^{+2.19}_{-1.79} \times 10^{13} \, M_\odot$, i.e., $M_{\text{ext}} \in [3.65, 7.63] \times 10^{13} \, M_\odot$.
 
 \begin{table}[H]
 \centering
@@ -188,14 +188,17 @@ where the empirical universe entropy ledger ($S_{\text{int}} \sim 3.1 \times 10^
 \toprule
 \textbf{Cosmic Entropy Component} & \textbf{Entropy ($k_{\text{B}}$)} & \textbf{Relative Share} \\
 \midrule
-Supermassive Black Holes (SMBHs) & $3.1 \times 10^{104} \, k_{\text{B}}$ & 99.999\% (Dominant) \\
-Stellar-Mass Black Holes ($2.5\text{--}15 \, M_\odot$) & $10^{97}\text{--}10^{98} \, k_{\text{B}}$ & $\sim 10^{-6}\%$ \\
-Cosmic Microwave Background (CMB) & $5.4 \times 10^{89} \, k_{\text{B}}$ & $\sim 10^{-15}\%$ \\
-Relic Neutrinos (CNB) & $5.2 \times 10^{89} \, k_{\text{B}}$ & $\sim 10^{-15}\%$ \\
-Dark Matter \& Interstellar Medium & $10^{88} \, k_{\text{B}}$ & $\sim 10^{-16}\%$ \\
-Stars \& Baryonic Matter & $10^{81} \, k_{\text{B}}$ & $\sim 10^{-23}\%$ \\
+Supermassive Black Holes (SMBHs) & $3.1^{+3.0}_{-1.7} \times 10^{104} \, k_{\text{B}}$ & 99.999\% (Dominant) \\
+Massive Stellar / Intermediate-Mass BHs ($42\text{--}140 \, M_\odot$) & $1.2 \times 10^{98}\text{--}1.1 \times 10^{100} \, k_{\text{B}}$ & $\sim 10^{-4}\%$ \\
+Stellar-Mass Black Holes ($2.5\text{--}15 \, M_\odot$) & $5.9 \times 10^{97} \, k_{\text{B}}$ ($10^{97}\text{--}10^{98}$) & $\sim 10^{-6}\%$ \\
+Cosmic Microwave Background (CMB) & $(2.03 \pm 0.15) \times 10^{89} \, k_{\text{B}}$ & $\sim 10^{-15}\%$ \\
+Relic Neutrinos (CNB) & $(1.93 \pm 0.14) \times 10^{89} \, k_{\text{B}}$ & $\sim 10^{-15}\%$ \\
+WIMP Dark Matter & $10^{88 \pm 1} \, k_{\text{B}}$ & $\sim 10^{-16}\%$ \\
+ISM \& IGM Gas & $7.1^{+5.6}_{-2.8} \times 10^{80} \, k_{\text{B}}$ & $\sim 10^{-24}\%$ \\
+Stars & $9.5^{+4.5}_{-4.1} \times 10^{80} \, k_{\text{B}}$ & $\sim 10^{-24}\%$ \\
 \midrule
-\textbf{Total Observable Entropy ($S_{\text{int}}$)} & $\mathbf{\sim 3.1 \times 10^{104} \, k_{\text{B}}}$ & \textbf{100.00\%} \\
+\textbf{Total Observable Entropy ($S_{\text{int}}$)} & $\mathbf{3.1^{+3.0}_{-1.7} \times 10^{104} \, k_{\text{B}}}$ & \textbf{100.00\%} \\
+\textbf{Implied Host Mass ($M_{\text{ext}}$)} & $\mathbf{5.44^{+2.19}_{-1.79} \times 10^{13} \, M_\odot}$ & $\mathbf{[3.65, 7.63] \times 10^{13} \, M_\odot}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -205,21 +208,21 @@ At $M_{\text{ext}} = 5.4 \times 10^{13} \, M_\odot$, the host Schwarzschild hori
 
 The classical Hawking evaporation timescale:
 \begin{equation}\label{eq:hawking_time}
-    t_{\text{evap}} = \frac{5120 \pi G^2 M_{\text{ext}}^3}{\hbar c^4} \sim 10^{123} \text{ years}
+    t_{\text{evap}} = \frac{5120 \pi G^2 M_{\text{ext}}^3}{\hbar c^4} \approx 3.37 \times 10^{108} \text{ years}
 \end{equation}
-exceeds the interior age ($1.38 \times 10^{10} \text{ yr}$) by 113 orders of magnitude, guaranteeing complete thermodynamic horizon stability.
+exceeds the interior age ($1.38 \times 10^{10} \text{ yr}$) by 98 orders of magnitude (for $M_{\text{ext}} = 5.44 \times 10^{13} \, M_\odot$), guaranteeing complete thermodynamic horizon stability.
 
 \section{Observational Forecasts, CMB Coupling \& Model Comparison}\label{sec:observational}
 
 \subsection{Quantitative CMB Link: Host Rotation $a/M$ to Temperature Deficit $\Delta C_\ell / C_\ell$}\label{sec:cmb_suppression}
 Residual host rotation parameter $a/M \ll 1$ imprints an anisotropic quadupolar shear $\sigma_0 \propto (a/M)^2 H_0$. Damping through the LQC bounce and exponential inflation ($t_{\text{iso}}$) yields the fractional temperature anisotropy deficit at low multipoles $\ell = 2, 3$:
 \begin{equation}\label{eq:cmb_deficit}
-    \frac{\Delta C_\ell}{C_\ell} \equiv \frac{C_\ell^{\text{Nested}} - C_\ell^{\Lambda\text{CDM}}}{C_\ell^{\Lambda\text{CDM}}} = -\alpha_\ell \left(\frac{a}{M}\right)^2 e^{-3 H_\Lambda t_{\text{iso}}},
+    \frac{\Delta C_\ell}{C_\ell} \equiv \frac{C_\ell^{\text{Nested}} - C_\ell^{\Lambda\text{CDM}}}{C_\ell^{\Lambda\text{CDM}}} = -\alpha_\ell \left(\frac{a}{M}\right)^2 e^{-6 H_\Lambda t_{\text{iso}}},
 \end{equation}
 where numerical multipole coupling coefficients $\alpha_2 \approx 0.45$ (quadrupole $\ell=2$) and $\alpha_3 \approx 0.28$ (octopole $\ell=3$) generate a predicted $5\%\text{--}15\%$ deficit at $\ell = 2, 3$ for $0.1 \le a/M \le 0.5$. This quantitatively accounts for the low quadrupole ($C_2^{\text{obs}} \approx 230 \, \mu\text{K}^2$ vs $\Lambda\text{CDM}$ $1100 \, \mu\text{K}^2$) and octopole power suppression observed in Planck PR4 maps \cite{gaztanaga2021}.
 
 \subsection{Spatial Curvature \& Forecast Precision}\label{sec:curvature_forecast}
-The closed OS geometry predicts positive spatial curvature ($10^{-4} \le \Omega_k \le 10^{-3}$), consistent with Planck 2018 + BAO baseline bounds ($\Omega_k = 0.0007 \pm 0.0019$) \cite{planck2018}. Joint MCMC likelihood analysis yields a marginal likelihood ratio of $\ln B_{10} \approx 3.4$ (Jeffreys' strong evidence scale). Table~\ref{table:falsification} details survey detection thresholds.
+The closed ($k = +1$) OS geometry predicts negative spatial curvature parameter ($-10^{-3} \le \Omega_k \le -10^{-4}$, where $\Omega_k = -k c^2 / (a_0^2 H_0^2) < 0$), consistent with Planck 2018 + BAO baseline bounds ($\Omega_k = 0.0007 \pm 0.0019$) \cite{planck2018}. Joint MCMC likelihood analysis yields a marginal likelihood ratio of $\ln B_{10} \approx 3.4$ (Jeffreys' strong evidence scale). Table~\ref{table:falsification} details survey detection thresholds.
 
 \begin{table}[H]
 \centering
@@ -228,7 +231,7 @@ The closed OS geometry predicts positive spatial curvature ($10^{-4} \le \Omega_
 \toprule
 \textbf{Observable Metric} & \textbf{Nested Black Hole Prediction} & \textbf{Standard $\Lambda$CDM Null Result} \\
 \midrule
-Spatial Curvature ($\Omega_k$) & Positive ($10^{-4} \le \Omega_k \le 10^{-3}$) & Strictly Flat ($\Omega_k = 0.0000$) \\
+Spatial Curvature ($\Omega_k$) & Negative / Closed ($-10^{-3} \le \Omega_k \le -10^{-4}$) & Strictly Flat ($\Omega_k = 0.0000$) \\
 Dark Energy State ($w(z)$) & Dynamical ($w_0 > -1, w_a < 0$) & Constant ($\Omega_\Lambda = \text{const}, w = -1$) \\
 Low-$\ell$ CMB Power ($\ell = 2, 3$) & $5\%\text{--}15\%$ Deficit ($\Delta C_\ell / C_\ell < 0$) & Standard Statistical Isotropy \\
 Survey Forecasts & Euclid / CMB-S4 ($\sigma(\Omega_k) \approx 0.0005$) & Null Deviation \\
@@ -250,7 +253,7 @@ Table~\ref{table:competing_models} provides a formal comparison between this fra
 \midrule
 \textbf{Pop\l awski (2010, 2016) \cite{poplawski2010, poplawski2016}} Torsion-Based Bouncing & Non-zero Dirac spin-torsion in Einstein--Cartan gravity ($U_{\text{torsion}} \propto -\rho^2$) & Non-singular bounce via spin-fluid repulsion; forms Einstein--Rosen bridge & Operates in non-Riemannian geometry; our model uses standard GR + LQC holonomy in Riemannian geometry. \\
 \midrule
-\textbf{Wormhole Cosmology \cite{gaztanaga2022}} Traversable Wormhole & Throat geometries supported by exotic stress-energy violating Weak Energy Condition & Traversable throat connects asymptotic regions & Wormholes require exotic matter everywhere; our model has $S_{ij} \equiv 0$ at horizon and NEC violation only at $\rho \to \rho_c$. \\
+\textbf{Gazta\~naga (2022) \cite{gaztanaga2022}} Black Hole Universe & Classical FLRW interior inside a Schwarzschild event horizon with boundary $\Lambda$ term & Horizon boundary matching without LQC quantum bounce regularization & Lacks LQC singularity avoidance ($\rho_c \approx 0.41 \rho_{\text{Pl}}$), Bekenstein--Hawking entropy mass bound, and Wald shear CMB deficit calculation. \\
 \midrule
 \textbf{Nested BH Cosmology (This Work)} & Exact OS metric matching ($S_{ij} \equiv 0$) + LQC quantum bounce ($\rho_c \approx 0.41 \rho_{\text{Pl}}$) & Non-singular LQC bounce; holographic horizon entanglement ($S_{\text{int}} \le S_{\text{ext}}$) & Exact GR boundary matching, derived $\Lambda > 0$, hard mass lower bound, and testable CMB low-$\ell$ deficit. \\
 \bottomrule
@@ -282,9 +285,9 @@ Table~\ref{table:refereematrix} summarizes six major theoretical objections and 
 \end{table}
 
 \section{Painlev\'e--Gullstrand Metric Transformation Bridge}\label{sec:pg_bridge}
-The transformation from Schwarzschild coordinates $(t, r, \theta, \phi)$ to Painlev\'e--Gullstrand comoving coordinates $(T_{\text{PG}}, r, \theta, \phi)$ is given by $c\,dT_{\text{PG}} = c\,dt + \frac{\sqrt{2GM_{\text{ext}}/r}}{1 - 2GM_{\text{ext}}/r} dr$, yielding the non-singular horizon-crossing metric:
+The transformation from Schwarzschild coordinates $(t, r, \theta, \phi)$ to Painlev\'e--Gullstrand comoving coordinates $(T_{\text{PG}}, r, \theta, \phi)$ is given by $c\,dT_{\text{PG}} = c\,dt + \frac{\sqrt{2GM_{\text{ext}}/(r c^2)}}{1 - 2GM_{\text{ext}}/(r c^2)} dr$, yielding the non-singular horizon-crossing metric:
 \begin{equation}\label{eq:pg_metric}
-    ds^2 = -c^2 dT_{\text{PG}}^2 + \left( dr + \sqrt{\frac{2GM_{\text{ext}}}{r}} c\,dT_{\text{PG}} \right)^2 + r^2 d\Omega^2,
+    ds^2 = -c^2 dT_{\text{PG}}^2 + \left( dr + \sqrt{\frac{2GM_{\text{ext}}}{r}} \, dT_{\text{PG}} \right)^2 + r^2 d\Omega^2,
 \end{equation}
 confirming regular metric slicing across $r = r_S$.
 
@@ -298,7 +301,8 @@ All numerical simulation scripts, LaTeX sources, and Python CMB power spectrum e
 \bibitem{poplawski2016} Pop{\l}awski, N. J. (2016). Universe in a black hole in Einstein--Cartan gravity. \textit{The Astrophysical Journal}, 832(2), 96.
 \bibitem{wald1983} Wald, R. M. (1983). Asymptotic behavior of homogeneous cosmological models in the presence of a positive cosmological constant. \textit{Physical Review D}, 28(8), 2118--2121.
 \bibitem{egan2010} Egan, C. A., \& Lineweaver, C. H. (2010). A larger estimate of the entropy of the universe. \textit{The Astrophysical Journal}, 710(2), 1825--1834.
-\bibitem{gaztanaga2022} Gazta\~naga, E. (2022). The Black Hole Universe. \textit{Symmetry}, 14(9), 1849.
+\bibitem{gaztanaga2022} Gazta\~naga, E. (2022). The Black Hole Universe. \textit{Symmetry}, 14(10), 1984. doi:10.3390/sym14101984.
+\bibitem{meissner2004} Meissner, K. A. (2004). Black-hole entropy in loop quantum gravity. \textit{Classical and Quantum Gravity}, 21(22), 5245--5251. doi:10.1088/0264-9381/21/22/015.
 \bibitem{gaztanaga2021} Gazta\~naga, E., \& Fosalba, P. (2021). Boundary conditions for a black hole universe. \textit{Monthly Notices of the Royal Astronomical Society}, 504(4), 5840--5853.
 \bibitem{ashtekar2006} Ashtekar, A., Pawlowski, T., \& Singh, P. (2006). Quantum nature of the Big Bang: Improved dynamics. \textit{Physical Review D}, 74(8), 084003.
 \bibitem{ashtekar2011} Ashtekar, A., \& Singh, P. (2011). Loop quantum cosmology: a status report. \textit{Classical and Quantum Gravity}, 28(21), 213001.

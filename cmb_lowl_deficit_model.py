@@ -4,7 +4,7 @@ CMB Low-Multipole Power Deficit & Planck Bandpower Evaluator
 =============================================================================
 Evaluates the low-multipole (l=2 quadrupole, l=3 octopole) temperature power
 suppression from residual host rotation (a/M) and de Sitter shear damping
-exp(-3 * H_Lambda * t_iso) per Eq. (13), comparing predicted bandpowers D_l
+exp(-6 * H_Lambda * t_iso) per Eq. (13), comparing predicted bandpowers D_l
 against Planck 2018 / PR4 best-fit LCDM and observed low-l values.
 =============================================================================
 """
@@ -21,9 +21,9 @@ D2_LCDM, D2_OBS = 1016.0, 226.0   # Quadrupole (l=2)
 D3_LCDM, D3_OBS = 960.0,  490.0   # Octopole (l=3)
 
 def compute_damping_factor(t_iso_years):
-    """Calculates exponential shear isotropization damping exp(-3 * H_Lambda * t_iso)."""
+    """Calculates exponential shear isotropization damping exp(-6 * H_Lambda * t_iso)."""
     t_sec = t_iso_years * 365.25 * 86400.0
-    return np.exp(-3.0 * H_Lambda * t_sec)
+    return np.exp(-6.0 * H_Lambda * t_sec)
 
 def run_cmb_deficit_evaluation():
     print("=== CMB LOW-MULTIPOLE POWER DEFICIT & BANDPOWER EVALUATOR ===")

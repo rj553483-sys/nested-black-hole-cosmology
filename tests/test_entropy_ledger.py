@@ -1,3 +1,4 @@
+import pytest
 """Regression tests for the Bekenstein-Hawking entropy ledger host-mass bound.
 
 The ledger stores entropies in units of k_B, so the inversion
@@ -47,3 +48,29 @@ def test_not_double_counting_boltzmann_constant():
     M_ext, *_ = elc.evaluate_host_bounds(S)
     M_expected_kg = 0.5 * np.sqrt(S * elc.hbar * elc.c / (np.pi * elc.G))
     assert np.isclose(M_ext, M_expected_kg / elc.M_sun, rtol=1e-12)
+
+# --- Peer-review regression tests (v2.0.0) ---
+
+def test_lqc_barbero_immirzi_and_critical_density():
+    import lqc_bounce_solver as lqc
+    assert lqc.gamma == pytest.approx(0.237532958, rel=1e-9)
+    expected_rho_c = (np.sqrt(3.0) * lqc.c**5) / (32.0 * np.pi**2 * (lqc.gamma**3) * (lqc.G**2) * lqc.hbar)
+    assert lqc.rho_c == pytest.approx(expected_rho_c, rel=1e-12)
+    assert 0.40 < lqc.rho_c_in_rho_Pl < 0.42
+
+
+def test_lqc_effective_quantum_pressure():
+    import lqc_bounce_solver as lqc
+    rho = 0.75 * lqc.rho_c
+    rho_eff, p_eff, nec_sum = lqc.effective_lqc_fluid(rho)
+    assert p_eff == pytest.approx(-(rho**2 / lqc.rho_c) * lqc.c**2, rel=1e-12)
+    assert nec_sum == pytest.approx(rho * lqc.c**2 * (1.0 - 2.0 * rho / lqc.rho_c), rel=1e-12)
+    assert nec_sum < 0.0  # NEC violation for rho > rho_c / 2
+
+
+def test_cmb_wald_shear_damping_exponent():
+    import cmb_lowl_deficit_model as cmb
+    t_yr = 1.0e9
+    t_sec = t_yr * 365.25 * 86400.0
+    expected = np.exp(-6.0 * cmb.H_Lambda * t_sec)
+    assert cmb.compute_damping_factor(t_yr) == pytest.approx(expected, rel=1e-12)
