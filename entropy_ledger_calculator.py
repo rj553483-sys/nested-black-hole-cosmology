@@ -31,8 +31,21 @@ ENTROPY_LEDGER_KB = {
 }
 
 def evaluate_host_bounds(S_int_kB):
-    """Inverts S_ext = 4*pi*k_B*G*M^2 / (hbar*c) >= S_int to compute host scales."""
-    M_ext_kg = 0.5 * np.sqrt((S_int_kB * hbar * c) / (np.pi * kB * G))
+    """
+    Inverts the Bekenstein-Hawking area law S_ext / k_B = 4*pi*G*M^2 / (hbar*c) >= S_int / k_B
+    to compute host scales.
+
+    Unit convention: S_int_kB is the *dimensionless* entropy expressed in units of k_B
+    (as tabulated in the ledger, e.g. 3.1e104 k_B). Because the Boltzmann constant is
+    already absorbed into that normalisation, the inversion reads
+
+        M_ext = 1/2 * sqrt(S_int_kB * hbar * c / (pi * G))
+
+    and must NOT divide by kB again. (If S_int were supplied in J/K, the manuscript's
+    dimensional form M = 1/2*sqrt(S_int*hbar*c/(pi*k_B*G)) would apply; dividing the
+    k_B-normalised value by kB a second time inflates M_ext by 1/sqrt(k_B) ~ 2.69e11.)
+    """
+    M_ext_kg = 0.5 * np.sqrt((S_int_kB * hbar * c) / (np.pi * G))
     M_ext_Msun = M_ext_kg / M_sun
     r_S_m = 2.0 * G * M_ext_kg / (c**2)
     r_S_pc = r_S_m / PC_IN_M

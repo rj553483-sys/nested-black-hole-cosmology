@@ -119,8 +119,11 @@ def generate_architecture_plot(output_path="run_architecture_plot.png"):
     ax3.grid(True, which="both", alpha=0.25)
 
     # Panel (d): Host Mass & Horizon Density Scaling
+    # S_grid is the dimensionless interior entropy in units of k_B (see axis label), so the
+    # Bekenstein-Hawking inversion M = 1/2*sqrt(S*hbar*c/(pi*G)) needs no extra factor of kB.
+    # Dividing by kB again would inflate M_ext by 1/sqrt(k_B) ~ 2.69e11.
     S_grid = np.logspace(102, 106, 200)
-    M_grid_kg = 0.5 * np.sqrt((S_grid * hbar * c) / (np.pi * kB * G))
+    M_grid_kg = 0.5 * np.sqrt((S_grid * hbar * c) / (np.pi * G))
     M_grid_Msun = M_grid_kg / M_sun
     rho_h_grid = (3.0 * c**6) / (32.0 * np.pi * (G**3) * (M_grid_kg**2))
     ax4 = axes[1, 1]
