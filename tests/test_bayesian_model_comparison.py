@@ -85,7 +85,6 @@ def test_no_stale_citations_or_unbacked_bayes_factor_in_docs():
     for rel in (
         "README.md",
         "Nested_Black_Hole_Cosmology_CQG_Anonymized.tex",
-        "01_Nested_Black_Hole_Cosmology_CQG_Anonymized.tex",
     ):
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "083511" not in text, f"Stale DESI DR2 page 083511 found in {rel}"

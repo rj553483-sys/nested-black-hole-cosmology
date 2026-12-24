@@ -1,5 +1,15 @@
 # Changelog
 
+## Manuscript Referee-Point Clarifications & Duplicate Removal - 2026-12-24
+
+- **Removed duplicate 01_Nested_Black_Hole_Cosmology_CQG_Anonymized.tex:** stale duplicate of the manuscript that still carried the retired coupling statement kappa proportional to A_ext^-1. Removed from tracking; the historical entry below that references it is retained for provenance. tests/test_bayesian_model_comparison.py no longer reads the removed file.
+- **M3 (kappa defined):** Nested_Black_Hole_Cosmology_CQG_Anonymized.tex, Eq. eq:holo_flux, now defines the boundary coupling as the phenomenological parameterization kappa = kappa_0 (S_int / S_ext), kappa_0 = 10^-3 (new Eq. eq:kappa_phenom), matching novel_coupling_analysis.py and explicitly labeled as not derived from the field equations.
+- **M1 (static exterior vs. Lambda > 0 interior):** added a remark in the junction-condition subsection stating that matching to a static Schwarzschild exterior is an idealized asymptotic approximation when the interior has Lambda > 0, that S_ij = 0 is established only for the classical Lambda = 0 dust case, and that a Schwarzschild-de Sitter exterior / time-dependent covariant junction treatment is deferred to future work.
+- **M2 (chi_b vs. r_b):** defined the comoving boundary coordinate chi_b at first appearance and distinguished it from the areal boundary radius r_b(tau) = a(tau) sin(chi_b).
+- **M4 (a/M range):** stated alongside the a/M = 0.50 evaluation that a/M > 0.10 is a second-order perturbative extrapolation beyond the strict slow-rotation regime a/M << 1, matching the regime flag in cmb_lowl_deficit_model.py.
+- **Typo:** quadupolar -> quadrupolar.
+- Double-anonymous manuscript front matter unchanged. No numerical results changed; manifest checksums unaffected (manuscript and tests are not manifest entries).
+
 ## Ground-Truth Remediation & Reproducible Bayesian Comparison (v2.1.0) - 2026-12-24
 
 - **Added `bayesian_model_comparison.py`:** Replaced the unbacked `ln B_10 ~ 3.4` manuscript claim with a reproducible frequentist and Bayesian model comparison directly reading `data/peer_benchmarks.json` (computing exact `chi^2`, `Delta chi^2`, `AIC`, `BIC`, high-resolution Simpson numerical log-evidence `ln Z`, Laplace-approximated `ln Z`, and `ln B_10`, including a correlated `(w0, wa)` sensitivity check at `rho = -0.85`). Shows honestly that the physically derived closed model (`M1a`: `Omega_k in [-1e-3, -1e-4]`, `w0 = -1`, `wa = 0`) is disfavored relative to flat LCDM across Planck+BAO (`ln B_10 = -0.15`), DESI DR1+CMB (`-0.54`), and DESI DR2+CMB (`-1.02`, with `Omega_k = -0.0005` at `-2.55 sigma` from `+0.0023 +/- 0.0011`).
