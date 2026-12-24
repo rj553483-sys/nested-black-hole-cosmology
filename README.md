@@ -1,4 +1,7 @@
-# Nested Black Hole Cosmology — Computational Verification Suite
+# Nested Black Hole Cosmology
+
+> **Author (Repository Metadata Only — Manuscript PDF Kept Strictly Double-Anonymous):** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523))
+> **Supersession Notice:** Release v2.1.0 (December 24, 2026) supersedes earlier v1.0.x / Version 24 archival drafts, incorporating the exact bayesian_model_comparison.py DESI DR2+CMB evaluation (ln B_10 = -1.02), Lambda = 0 junction caveat, and slow-rotation extrapolation bounds. — Computational Verification Suite
 
 [![Version](https://img.shields.io/badge/version-v2.1.0-1B365D.svg)](CHANGELOG.md)
 [![Target Journal](https://img.shields.io/badge/status-Archival%20Preprint-0072B2.svg)](Nested_Black_Hole_Cosmology_CQG_Anonymized.tex)
@@ -6,7 +9,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-4A5568.svg)](LICENSE)
 [![CI](https://github.com/rj553483-sys/nested-black-hole-cosmology/actions/workflows/ci.yml/badge.svg)](https://github.com/rj553483-sys/nested-black-hole-cosmology/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610723.svg)](https://doi.org/10.5281/zenodo.25610723)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610723.svg)](https://doi.org/10.5281/zenodo.25610723) | Concept DOI: [10.5281/zenodo.23961522](https://doi.org/10.5281/zenodo.23961522)
 
 > **Manuscript:** *Nested Black Hole Cosmology: A Rigorous Framework for Interior FLRW Metric Matching and Quantum Bounce Dynamics* (Version 2.1.0, Archival Preprint)
 
