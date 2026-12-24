@@ -1,5 +1,14 @@
 # Changelog
 
+## Ground-Truth Remediation & Reproducible Bayesian Comparison (v2.1.0) - 2026-12-24
+
+- **Added `bayesian_model_comparison.py`:** Replaced the unbacked `ln B_10 ~ 3.4` manuscript claim with a reproducible frequentist and Bayesian model comparison directly reading `data/peer_benchmarks.json` (computing exact `chi^2`, `Delta chi^2`, `AIC`, `BIC`, high-resolution Simpson numerical log-evidence `ln Z`, Laplace-approximated `ln Z`, and `ln B_10`, including a correlated `(w0, wa)` sensitivity check at `rho = -0.85`). Shows honestly that the physically derived closed model (`M1a`: `Omega_k in [-1e-3, -1e-4]`, `w0 = -1`, `wa = 0`) is disfavored relative to flat LCDM across Planck+BAO (`ln B_10 = -0.15`), DESI DR1+CMB (`-0.54`), and DESI DR2+CMB (`-1.02`, with `Omega_k = -0.0005` at `-2.55 sigma` from `+0.0023 +/- 0.0011`).
+- **Remediated `cmb_lowl_deficit_model.py`, `generate_publication_figures.py`, manuscripts & `README.md`:** Reported exact damped quadrupole suppression (`-0.32%` to `-7.97%` at `t_iso = 1.0 Gyr`, `D2 = 935.0 uK^2`) explicitly alongside the observed Planck `-77.76%` deficit (`226.0` vs `1016.0 uK^2`), removing the overstated `5%-15%` / "quantitatively accounts for" wording and updating Figure 3.
+- **Remediated `novel_coupling_analysis.py` & `expansion_rate_h0_diagnostic.py`:** Explicitly reported `w0_eff = -1.000000` (`delta_w0 <= 4.57e-15`, exact LCDM limit) and computed the required accretion rate (`M_dot = 1.09e16 M_sun/yr`) to reach `w0 = -0.95`, clarifying that CPL values `(w0 = -0.95, wa = -0.20)` are phenomenological representative inputs rather than derived outputs.
+- **Remediated `observational_bounds_check.py`:** Loaded all constraints directly from `data/peer_benchmarks.json` with exact asymmetric 68% error bars and added DESI DR2 + CMB + Pantheon+ constraints.
+- **Bibliography & README hygiene:** Corrected DESI DR2 page number (`083511` -> `083515`, `doi:10.1103/tr6y-kpc6`), replaced unverified `gaztanaga2021` entry with verified Gaztañaga & Fosalba (2022, *Symmetry* 14(2), 285, `doi:10.3390/sym14020285`, `arXiv:2104.00521`), fixed Gaztañaga (2022) DOI in `README.md` (`10.3390/sym14101984`), and repaired corrupted control characters in `README.md` LaTeX equations.
+- **Tests & Manifest:** Added `tests/test_bayesian_model_comparison.py` and updated `data/manifest.json` (100% SHA-256 verified).
+
 ## Peer Benchmark Dataset Integration - 2026-12-24
 
 - Added `data/peer_benchmarks.json`: published summary constraints (central values, 68% errors, DOIs, table/equation locations) transcribed from Planck 2018 VI (doi:10.1051/0004-6361/201833910; TT,TE,EE+lowE+lensing H0, Omega_m, Omega_Lambda, n_s, tau, plus Omega_K from Eqs. 46b-47b), Pantheon+ cosmological constraints (Brout et al. 2022, doi:10.3847/1538-4357/ac8e04), DESI DR1 BAO (doi:10.1088/1475-7516/2025/02/021) and DESI DR2 BAO (doi:10.1103/tr6y-kpc6). Summary values only; no raw data.

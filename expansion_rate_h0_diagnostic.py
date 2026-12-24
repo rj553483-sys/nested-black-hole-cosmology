@@ -5,8 +5,9 @@ Modified Friedmann Expansion Rate H(z) & CPL Dark Energy Diagnostic
 Evaluates the redshift evolution of the Hubble expansion parameter H(z)
 in the Nested Black Hole Cosmology framework relative to flat LCDM,
 incorporating closed spatial curvature (Omega_k in [-1e-3, -1e-4]) and
-holographically induced CPL dynamical dark energy w(z) = w0 + wa * z/(1+z)
-(Eqs. 4 & 9, Table 2).
+phenomenological CPL dynamical dark energy w(z) = w0 + wa * z/(1+z)
+(Eq. 9, Table 2; note: novel_coupling_analysis.py yields w0_eff = -1.000000,
+so w0 = -0.95, wa = -0.20 are representative phenomenological inputs).
 =============================================================================
 """
 
@@ -36,7 +37,7 @@ def e_nested_bh(z, omega_k0=-0.0005, w0=-0.95, wa=-0.20):
 
 def run_expansion_diagnostic():
     print("=== MODIFIED FRIEDMANN EXPANSION RATE H(z) DIAGNOSTIC ===")
-    print("Model Parameters: Omega_k = -5.0e-4 | w0 = -0.95 | wa = -0.20 (Table 2)")
+    print("Model Parameters: Omega_k = -5.0e-4 | phenomenological CPL w0 = -0.95, wa = -0.20")
     print("-" * 82)
     print(f"{'Redshift z':<12} | {'H_LCDM (km/s/Mpc)':<19} | {'H_Nested (km/s/Mpc)':<21} | {'Ratio H_Nested/H_LCDM'}")
     print("-" * 82)

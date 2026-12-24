@@ -19,20 +19,12 @@
   ],
   "files": [
     {
-      "path": "entropy_ledger_calculator.py",
-      "sha256": "be02bb19ac3c86cfd582c3e433588ebe4ed01d011ea870223804c57c3270a2eb",
-      "bytes": 3415,
-      "dataset_version": "v2.0.0",
+      "path": "bayesian_model_comparison.py",
       "data_tier": "code",
-      "description": "Bekenstein-Hawking entropy ledger and host-mass inversion; embeds the reference constants."
-    },
-    {
-      "path": "lqc_bounce_solver.py",
-      "sha256": "81204c61ef4a50d9b89b4a3f91dcbbb042cacdd543a95917fb2fc9d877e5ef58",
-      "bytes": 4998,
-      "dataset_version": "v2.0.0",
-      "data_tier": "code",
-      "description": "Loop-quantum-cosmology non-singular bounce solver."
+      "description": "Reproducible frequentist and Bayesian model comparison (chi^2, AIC, BIC, exact Simpson and Laplace ln B_10) evaluated directly against data/peer_benchmarks.json.",
+      "sha256": "bce90d4456279cb924141ca544376efa74abd7b7fb2564411f658d5a3866204c",
+      "bytes": 18470,
+      "dataset_version": "v2.1.0"
     },
     {
       "path": "bianchi_shear_integrator.py",
@@ -44,39 +36,55 @@
     },
     {
       "path": "cmb_lowl_deficit_model.py",
-      "sha256": "f45ce9ca7951cd237156037e6e2125a6794d4ba75adfb6cd728c74570cfd7758",
-      "bytes": 2513,
+      "sha256": "efc4460d59f5d7867edc2d2c6827c056d40a195764727306123cd4cd235f6afd",
+      "bytes": 3971,
       "dataset_version": "v2.0.0",
       "data_tier": "code",
       "description": "Phenomenological CMB low-ell deficit mapping (alpha_2 = 0.45, alpha_3 = 0.28)."
     },
     {
+      "path": "entropy_ledger_calculator.py",
+      "sha256": "be02bb19ac3c86cfd582c3e433588ebe4ed01d011ea870223804c57c3270a2eb",
+      "bytes": 3415,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Bekenstein-Hawking entropy ledger and host-mass inversion; embeds the reference constants."
+    },
+    {
       "path": "expansion_rate_h0_diagnostic.py",
-      "sha256": "a80edca1b4c267405a259ffc9131115725980abae2e105c76266d00f22712336",
-      "bytes": 2170,
+      "sha256": "73c49833eea83f7040e4ee13cc2a31f26042bcb23fa72a8512759b708a6ae7aa",
+      "bytes": 2298,
       "dataset_version": "v2.0.0",
       "data_tier": "code",
       "description": "Expansion-rate / H0 diagnostic."
     },
     {
-      "path": "observational_bounds_check.py",
-      "sha256": "b119be4787e0f067b15b7515e9e7b1cb3f5cfb7a1ea18a96522a83dff210b9bc",
-      "bytes": 2699,
+      "path": "lqc_bounce_solver.py",
+      "sha256": "81204c61ef4a50d9b89b4a3f91dcbbb042cacdd543a95917fb2fc9d877e5ef58",
+      "bytes": 4998,
       "dataset_version": "v2.0.0",
       "data_tier": "code",
-      "description": "Observational bounds check against literature summary values."
+      "description": "Loop-quantum-cosmology non-singular bounce solver."
     },
     {
       "path": "novel_coupling_analysis.py",
-      "sha256": "86b4c35795c652e600e2c7317b19a2705d5d64fffa46cc851639f5b3746fb060",
-      "bytes": 2983,
+      "sha256": "1ffba40563e90314a187aa62d7c74d4bb52e5c25f551b93dae655d42a4c15d91",
+      "bytes": 4587,
       "dataset_version": "v2.0.0",
       "data_tier": "code",
       "description": "Coupling analysis."
     },
     {
+      "path": "observational_bounds_check.py",
+      "sha256": "0bd0f612a5f01bd1d273c91965c4c6db0b57677ba256934681447aa5348de131",
+      "bytes": 5903,
+      "dataset_version": "v2.0.0",
+      "data_tier": "code",
+      "description": "Observational bounds check against literature summary values."
+    },
+    {
       "path": "figures/fig1_entropy_ledger_host_bounds.svg",
-      "sha256": "22d96590026c87c4ff3ea401281293c9b9a1cc0944945f39d0cae76d757b0d00",
+      "sha256": "d6fcd71a5bf3dad8c96d97924cf97edafc03798de2402b0c2485eecf088a02c1",
       "bytes": 155046,
       "dataset_version": "v2.0.0",
       "data_tier": "figure",
@@ -84,7 +92,7 @@
     },
     {
       "path": "figures/fig2_lqc_quantum_bounce.svg",
-      "sha256": "f5ca17cf5b7ea64259460af7906ae57da63f7569fba75da042a81f5b2ae2da17",
+      "sha256": "c9eaac3363768b7f1b80916ed83241c5b3455a567b7a963f1253a0979bf3a4eb",
       "bytes": 151076,
       "dataset_version": "v2.0.0",
       "data_tier": "figure",
@@ -92,15 +100,15 @@
     },
     {
       "path": "figures/fig3_bianchi_shear_cmb_deficit.svg",
-      "sha256": "0292a8526777d2c0a9bd9ae0ec836a220cd4f0f31e86b092f4d3db3b0e333cb4",
-      "bytes": 143971,
+      "sha256": "ac685dd6dea3e07ecf06d26919dda50a57bfd7fbbb874eb958a6f91451a0740d",
+      "bytes": 147182,
       "dataset_version": "v2.0.0",
       "data_tier": "figure",
       "description": "Figure 3 vector output."
     },
     {
       "path": "figures/fig4_curvature_desi_hawking_stability.svg",
-      "sha256": "3f65ec5253c5dae0920150ec5d83397b85022edff6895f1203e376d410d01a5a",
+      "sha256": "a6d7802b63fd781fa512d5630fe4ad378fd97bcc41c7a17ca96f98eb4e4defa2",
       "bytes": 171518,
       "dataset_version": "v2.0.0",
       "data_tier": "figure",
@@ -114,5 +122,6 @@
       "data_tier": "summary",
       "description": "Published summary constraints (central values, 68% errors, DOIs, table/equation locations) from Planck 2018 VI, Pantheon+ (Brout et al. 2022), DESI DR1 (2024) and DESI DR2 (2025); used by tests/test_peer_benchmarks.py."
     }
-  ]
+  ],
+  "generated_utc": "2026-12-24T17:35:00Z"
 }

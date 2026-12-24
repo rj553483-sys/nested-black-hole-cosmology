@@ -234,7 +234,7 @@ def make_fig3():
         if ls == "-":
             ax2.plot(spins, d3, color=TEAL, linestyle="-", linewidth=2.0, label=r"$\ell=3$ ($\alpha_3=0.28,\ H_\Lambda t_{\mathrm{iso}}=0$)")
 
-    ax2.axhspan(5, 15, color=GOLD, alpha=0.18, label=r"Predicted 5–15% low-$\ell$ deficit band")
+    ax2.axhspan(0.32, 7.97, color=GOLD, alpha=0.18, label=r"Model $t_{\rm iso}=1$ Gyr band (0.3–8.0%; obs. $\ell=2$ deficit = 77.8%)")
     ax2.axvspan(0.1, 0.5, color=NAVY, alpha=0.07, label=r"Plausible host spin $0.1 \leq a/M \leq 0.5$")
     ax2.set_xlabel(r"Host Black Hole Dimensionless Spin $a/M$")
     ax2.set_ylabel(r"Fractional Power Suppression $-\Delta C_\ell / C_\ell$ (%)")

@@ -2,61 +2,127 @@
 =============================================================================
 Observational Parameter Bounds Consistency Check
 =============================================================================
-Compares the Nested Black Hole Cosmology predictions (Table 2: spatial curvature
-Omega_k and dynamical dark energy parameters w0, wa) against published 1D
-marginalized constraints from Planck 2018/PR4 + BAO and DESI DR1/DR2 + Pantheon+.
-Calculates parameter pulls and summary chi-squared consistency metrics.
+Compares the Nested Black Hole Cosmology representative parameters (Table 2:
+spatial curvature Omega_k = -0.0005 and phenomenological CPL dark energy
+parameters w0 = -0.95, wa = -0.20) directly against the published 1D
+marginalized constraints stored in data/peer_benchmarks.json (Planck 2018 + BAO,
+DESI DR1 + CMB + Pantheon+, and DESI DR2 + CMB + Pantheon+).
+
+Uses exact asymmetric 68% error bars (err_plus when model >= obs, err_minus
+when model < obs). For full frequentist and Bayesian model comparison
+(Delta chi^2, AIC, BIC, exact and Laplace ln B_10), see
+bayesian_model_comparison.py.
 =============================================================================
 """
 
-import numpy as np
+import json
+from pathlib import Path
 
-# Published Observational 1D Constraints vs. Representative Model Predictions (Table 2)
+ROOT = Path(__file__).resolve().parent
+BENCHMARKS_PATH = ROOT / "data" / "peer_benchmarks.json"
+
+with open(BENCHMARKS_PATH, encoding="utf-8") as _fh:
+    _BY_ID = {c["id"]: c for c in json.load(_fh)["constraints"]}
+
+# Published Observational 1D Constraints (from data/peer_benchmarks.json)
+# vs. Representative Model Parameters (Table 2)
 OBSERVATIONAL_CONSTRAINTS = {
     "Planck + BAO (Spatial Curvature Omega_k)": {
-        "Observed_Val": 0.0007,      # Planck 2018 + BAO baseline (arXiv:1807.06209)
-        "Obs_Error": 0.0019,
-        "Model_Val": -0.0005,        # Midpoint of Table 2 prediction: -1e-3 <= Omega_k <= -1e-4
+        "Constraint_ID": "planck2018_Omega_K_BAO",
+        "Observed_Val": _BY_ID["planck2018_Omega_K_BAO"]["value"],
+        "Err_Plus": _BY_ID["planck2018_Omega_K_BAO"]["err_plus"],
+        "Err_Minus": _BY_ID["planck2018_Omega_K_BAO"]["err_minus"],
+        "Obs_Error": _BY_ID["planck2018_Omega_K_BAO"]["err_plus"],
+        "Model_Val": -0.0005,
+    },
+    "DESI DR1 + CMB (Spatial Curvature Omega_k)": {
+        "Constraint_ID": "desi_dr1_Omega_K_cmb",
+        "Observed_Val": _BY_ID["desi_dr1_Omega_K_cmb"]["value"],
+        "Err_Plus": _BY_ID["desi_dr1_Omega_K_cmb"]["err_plus"],
+        "Err_Minus": _BY_ID["desi_dr1_Omega_K_cmb"]["err_minus"],
+        "Obs_Error": _BY_ID["desi_dr1_Omega_K_cmb"]["err_plus"],
+        "Model_Val": -0.0005,
+    },
+    "DESI DR2 + CMB (Spatial Curvature Omega_k)": {
+        "Constraint_ID": "desi_dr2_Omega_K_cmb",
+        "Observed_Val": _BY_ID["desi_dr2_Omega_K_cmb"]["value"],
+        "Err_Plus": _BY_ID["desi_dr2_Omega_K_cmb"]["err_plus"],
+        "Err_Minus": _BY_ID["desi_dr2_Omega_K_cmb"]["err_minus"],
+        "Obs_Error": _BY_ID["desi_dr2_Omega_K_cmb"]["err_plus"],
+        "Model_Val": -0.0005,
     },
     "DESI DR1 + Pantheon+ (Dark Energy w0)": {
-        "Observed_Val": -0.827,      # DESI 2024 VI + Pantheon+ CPL fit (arXiv:2404.03002)
-        "Obs_Error": 0.063,
-        "Model_Val": -0.950,         # Representative Table 2 prediction: w0 > -1
+        "Constraint_ID": "desi_dr1_w0_pantheonplus",
+        "Observed_Val": _BY_ID["desi_dr1_w0_pantheonplus"]["value"],
+        "Err_Plus": _BY_ID["desi_dr1_w0_pantheonplus"]["err_plus"],
+        "Err_Minus": _BY_ID["desi_dr1_w0_pantheonplus"]["err_minus"],
+        "Obs_Error": _BY_ID["desi_dr1_w0_pantheonplus"]["err_plus"],
+        "Model_Val": -0.950,
     },
     "DESI DR1 + Pantheon+ (Dark Energy wa)": {
-        "Observed_Val": -0.75,       # DESI 2024 VI + Pantheon+ CPL fit (arXiv:2404.03002)
-        "Obs_Error": 0.27,
-        "Model_Val": -0.20,          # Representative Table 2 prediction: wa < 0
+        "Constraint_ID": "desi_dr1_wa_pantheonplus",
+        "Observed_Val": _BY_ID["desi_dr1_wa_pantheonplus"]["value"],
+        "Err_Plus": _BY_ID["desi_dr1_wa_pantheonplus"]["err_plus"],
+        "Err_Minus": _BY_ID["desi_dr1_wa_pantheonplus"]["err_minus"],
+        "Obs_Error": _BY_ID["desi_dr1_wa_pantheonplus"]["err_plus"],
+        "Model_Val": -0.20,
+    },
+    "DESI DR2 + Pantheon+ (Dark Energy w0)": {
+        "Constraint_ID": "desi_dr2_w0_pantheonplus",
+        "Observed_Val": _BY_ID["desi_dr2_w0_pantheonplus"]["value"],
+        "Err_Plus": _BY_ID["desi_dr2_w0_pantheonplus"]["err_plus"],
+        "Err_Minus": _BY_ID["desi_dr2_w0_pantheonplus"]["err_minus"],
+        "Obs_Error": _BY_ID["desi_dr2_w0_pantheonplus"]["err_plus"],
+        "Model_Val": -0.950,
+    },
+    "DESI DR2 + Pantheon+ (Dark Energy wa)": {
+        "Constraint_ID": "desi_dr2_wa_pantheonplus",
+        "Observed_Val": _BY_ID["desi_dr2_wa_pantheonplus"]["value"],
+        "Err_Plus": _BY_ID["desi_dr2_wa_pantheonplus"]["err_plus"],
+        "Err_Minus": _BY_ID["desi_dr2_wa_pantheonplus"]["err_minus"],
+        "Obs_Error": _BY_ID["desi_dr2_wa_pantheonplus"]["err_plus"],
+        "Model_Val": -0.20,
     },
 }
 
+
+def compute_asymmetric_pull(entry):
+    obs = entry["Observed_Val"]
+    mod = entry["Model_Val"]
+    err = entry["Err_Plus"] if mod >= obs else entry["Err_Minus"]
+    return (mod - obs) / err
+
+
 def run_bounds_consistency_check():
     print("=== OBSERVATIONAL PARAMETER BOUNDS CONSISTENCY CHECK ===")
-    print("Comparing Table 2 Predictions against Published Planck & DESI + Pantheon+ Constraints")
-    print("-" * 102)
-    print(f"{'Observable Constraint':<42} | {'Published ± 1σ':<18} | {'Model Val':<11} | {'Pull':<8} | {'chi^2'}")
-    print("-" * 102)
-
-    total_chi2 = 0.0
-    dof = len(OBSERVATIONAL_CONSTRAINTS)
+    print("Source: data/peer_benchmarks.json (Planck 2018 VI, DESI DR1 2024, DESI DR2 2025)")
+    print("-" * 108)
+    print(f"{'Observable Constraint':<44} | {'Published (68% CL)':<20} | {'Model Val':<10} | {'Pull':<9} | {'chi^2'}")
+    print("-" * 108)
 
     for label, entry in OBSERVATIONAL_CONSTRAINTS.items():
         obs = entry["Observed_Val"]
-        err = entry["Obs_Error"]
+        ep = entry["Err_Plus"]
+        em = entry["Err_Minus"]
         mod = entry["Model_Val"]
-
-        pull = (mod - obs) / err
+        pull = compute_asymmetric_pull(entry)
         chi2 = pull**2
-        total_chi2 += chi2
+        err_str = f"{obs:+.4f} +/- {ep:.4f}" if abs(ep - em) < 1e-12 else f"{obs:+.4f} +{ep:.2f}/-{em:.2f}"
+        print(f"{label:<44} | {err_str:<20} | {mod:+.4f}    | {pull:+.2f}s    | {chi2:.4f}")
 
-        print(f"{label:<42} | {obs:+.4f} ± {err:.4f}   | {mod:+.4f}     | {pull:+.2f}σ   | {chi2:.4f}")
+    # Non-overlapping DESI DR2 summary (Omega_k, w0, wa)
+    dr2_keys = [
+        "DESI DR2 + CMB (Spatial Curvature Omega_k)",
+        "DESI DR2 + Pantheon+ (Dark Energy w0)",
+        "DESI DR2 + Pantheon+ (Dark Energy wa)",
+    ]
+    dr2_chi2 = sum(compute_asymmetric_pull(OBSERVATIONAL_CONSTRAINTS[k]) ** 2 for k in dr2_keys)
+    print("-" * 108)
+    print(f"  DESI DR2 3-Constraint Summary chi^2  : {dr2_chi2:.4f} (DOF = 3; reduced = {dr2_chi2/3.0:.4f})")
+    print("  Note: Omega_k = -0.0005 sits at -2.55 sigma from DESI DR2+CMB (+0.0023 +/- 0.0011).")
+    print("  For full AIC/BIC and Bayesian evidence ln B_10, run bayesian_model_comparison.py.")
+    print("=" * 108)
 
-    reduced_chi2 = total_chi2 / dof
-    print("-" * 102)
-    print(f"  Summary Chi-Squared (chi^2)          : {total_chi2:.4f} (DOF = {dof})")
-    print(f"  Reduced Chi-Squared (chi^2 / DOF)    : {reduced_chi2:.4f}")
-    print("  Note: Evaluates 1D marginalized published bounds; full covariance MCMC is external.")
-    print("=" * 102)
 
 if __name__ == "__main__":
     run_bounds_consistency_check()

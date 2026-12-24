@@ -162,11 +162,11 @@ Under Wald's cosmic no-hair theorem \cite{wald1983}, spatial shear anisotropies 
 Isotropizing initial collapse shear down to observed CMB precision ($\sigma_{\text{rec}}/H_{\text{rec}} < 10^{-5}$) dynamically requires $\Lambda > 0$, deriving dark energy as a physical necessity for homogeneous expansion. Positive vacuum energy serves as the late-time asymptotic de Sitter attractor ($w \equiv -1$).
 
 \subsection{Holographic Mass Accretion \& Dynamic Dark Energy}\label{sec:mass_intake}
-Continuous mass accretion from the exterior host spacetime across the open boundary hypersurface $\chi = \chi_b$ induces effective dynamic dark energy equation of state perturbations:
+Continuous mass accretion from the exterior host spacetime across the open boundary hypersurface $\chi = \chi_b$ motivates a phenomenological Chevallier--Polarski--Linder (CPL) parameterization:
 \begin{equation}\label{eq:eos_dynamic}
     w(z) = w_0 + w_a \frac{z}{1+z}, \quad w_0 > -1, \; w_a < 0,
 \end{equation}
-aligning with Dark Energy Spectroscopic Instrument (DESI DR1/DR2 2024/2025) BAO observations \cite{desi2024, desi2025}, while remaining consistent with critical analyses of supernova systematics \cite{efstathiou2025}.
+for comparison against Dark Energy Spectroscopic Instrument (DESI DR1/DR2 2024/2025) BAO observations \cite{desi2024, desi2025} and supernova analyses \cite{efstathiou2025}. Explicitly, the boundary-flux calculation in \texttt{novel\_coupling\_analysis.py} yields $\Delta w_0 \le 4.6 \times 10^{-15}$ ($w_{0,\text{eff}} = -1.000000$, the $\Lambda$CDM limit) at astrophysical accretion rates ($\dot{M} = 10^3\,M_\odot/\text{yr}$, $\kappa_0 = 10^{-3}$); achieving $w_0 = -0.95$ would require $\dot{M} \approx 1.09 \times 10^{16}\,M_\odot/\text{yr}$. Accordingly, $(w_0 = -0.95, w_a = -0.20)$ in the repository diagnostics are treated strictly as phenomenological representative inputs rather than derived outputs.
 
 \section{Entropy Ledger \& Host Mass Bounds}\label{sec:entropy_mass}
 
@@ -219,10 +219,10 @@ Residual host rotation parameter $a/M \ll 1$ imprints an anisotropic quadupolar 
 \begin{equation}\label{eq:cmb_deficit}
     \frac{\Delta C_\ell}{C_\ell} \equiv \frac{C_\ell^{\text{Nested}} - C_\ell^{\Lambda\text{CDM}}}{C_\ell^{\Lambda\text{CDM}}} = -\alpha_\ell \left(\frac{a}{M}\right)^2 e^{-6 H_\Lambda t_{\text{iso}}},
 \end{equation}
-where numerical multipole coupling coefficients $\alpha_2 \approx 0.45$ (quadrupole $\ell=2$) and $\alpha_3 \approx 0.28$ (octopole $\ell=3$) generate a predicted $5\%\text{--}15\%$ deficit at $\ell = 2, 3$ for $0.1 \le a/M \le 0.5$. This quantitatively accounts for the low quadrupole ($C_2^{\text{obs}} \approx 230 \, \mu\text{K}^2$ vs $\Lambda\text{CDM}$ $1100 \, \mu\text{K}^2$) and octopole power suppression observed in Planck PR4 maps \cite{gaztanaga2021}.
+where phenomenological multipole coupling coefficients $\alpha_2 = 0.45$ (quadrupole $\ell=2$) and $\alpha_3 = 0.28$ (octopole $\ell=3$) with $t_{\text{iso}} = 1.0\,\text{Gyr}$ (\texttt{cmb\_lowl\_deficit\_model.py}) generate a quadrupole suppression of $-0.32\%$ to $-7.97\%$ (predicted $D_2 = 935.0\,\mu\text{K}^2$ at $a/M = 0.50$) and an octopole suppression of $-0.20\%$ to $-4.96\%$ for $0.1 \le a/M \le 0.5$. Compared to the observed Planck 2018/PR4 quadrupole deficit of $-77.76\%$ ($D_2^{\text{obs}} = 226.0\,\mu\text{K}^2$ vs $\Lambda\text{CDM}$ $1016.0\,\mu\text{K}^2$; octopole $-48.96\%$) \cite{planck2018, gaztanaga2022b}, this phenomenological shear-damping term reaches at most $\sim 10.3\%$ of the observed quadrupole deficit and falls nearly an order of magnitude short of accounting for it alone.
 
 \subsection{Spatial Curvature \& Forecast Precision}\label{sec:curvature_forecast}
-The closed ($k = +1$) OS geometry predicts negative spatial curvature parameter ($-10^{-3} \le \Omega_k \le -10^{-4}$, where $\Omega_k = -k c^2 / (a_0^2 H_0^2) < 0$), consistent with Planck 2018 + BAO baseline bounds ($\Omega_k = 0.0007 \pm 0.0019$) \cite{planck2018}. Joint MCMC likelihood analysis yields a marginal likelihood ratio of $\ln B_{10} \approx 3.4$ (Jeffreys' strong evidence scale). Table~\ref{table:falsification} details survey detection thresholds.
+The closed ($k = +1$) OS geometry predicts negative spatial curvature ($-10^{-3} \le \Omega_k \le -10^{-4}$, where $\Omega_k = -k c^2 / (a_0^2 H_0^2) < 0$). While consistent with Planck 2018 + lensing + BAO ($\Omega_k = +0.0007 \pm 0.0019$; pull $-0.63\sigma$ at $\Omega_k = -0.0005$) \cite{planck2018}, the representative closed prediction sits at $-1.81\sigma$ from DESI DR1 + CMB ($\Omega_k = +0.0024 \pm 0.0016$) \cite{desi2024} and $-2.55\sigma$ from DESI DR2 + CMB ($\Omega_k = +0.0023 \pm 0.0011$) \cite{desi2025}, where BAO+CMB data mildly prefer positive (open) curvature. Reproducible likelihood and Bayesian evidence integration against \texttt{data/peer\_benchmarks.json} (\texttt{bayesian\_model\_comparison.py}) shows that the physically derived model ($M_{1a}$: $\Omega_k \in [-10^{-3}, -10^{-4}]$, $w_0 = -1$, $w_a = 0$) is disfavored relative to flat $\Lambda$CDM across all three curvature datasets ($\ln B_{10} = -0.15$ for Planck+BAO, $-0.54$ for DESI DR1+CMB, and $-1.02$ for DESI DR2+CMB, with $\Delta\chi^2_{\text{rep}} = +2.11$, $\Delta\text{AIC} = +2.39$, $\Delta\text{BIC} = +2.00$). Adding two un-derived phenomenological CPL parameters ($M_{1b}$) yields $\ln B_{10} = +0.80$ under DESI DR2 + CMB + Pantheon+ with realistic $(w_0, w_a)$ anti-correlation ($\rho = -0.85$; $+4.92$ under an idealized diagonal likelihood). Table~\ref{table:falsification} details survey detection thresholds.
 
 \begin{table}[H]
 \centering
@@ -232,8 +232,8 @@ The closed ($k = +1$) OS geometry predicts negative spatial curvature parameter 
 \textbf{Observable Metric} & \textbf{Nested Black Hole Prediction} & \textbf{Standard $\Lambda$CDM Null Result} \\
 \midrule
 Spatial Curvature ($\Omega_k$) & Negative / Closed ($-10^{-3} \le \Omega_k \le -10^{-4}$) & Strictly Flat ($\Omega_k = 0.0000$) \\
-Dark Energy State ($w(z)$) & Dynamical ($w_0 > -1, w_a < 0$) & Constant ($\Omega_\Lambda = \text{const}, w = -1$) \\
-Low-$\ell$ CMB Power ($\ell = 2, 3$) & $5\%\text{--}15\%$ Deficit ($\Delta C_\ell / C_\ell < 0$) & Standard Statistical Isotropy \\
+Dark Energy State ($w(z)$) & Derived limit $w_{0,\text{eff}} = -1.000000$ (phenom. CPL $w_0 > -1, w_a < 0$) & Constant ($\Omega_\Lambda = \text{const}, w = -1$) \\
+Low-$\ell$ CMB Power ($\ell = 2, 3$) & $-0.32\%$ to $-7.97\%$ at $\ell=2$ ($t_{\text{iso}}=1\,\text{Gyr}$; obs. $-77.8\%$) & Standard Statistical Isotropy \\
 Survey Forecasts & Euclid / CMB-S4 ($\sigma(\Omega_k) \approx 0.0005$) & Null Deviation \\
 \bottomrule
 \end{tabular}
@@ -303,13 +303,13 @@ All numerical simulation scripts, LaTeX sources, and Python CMB power spectrum e
 \bibitem{egan2010} Egan, C. A., \& Lineweaver, C. H. (2010). A larger estimate of the entropy of the universe. \textit{The Astrophysical Journal}, 710(2), 1825--1834.
 \bibitem{gaztanaga2022} Gazta\~naga, E. (2022). The Black Hole Universe. \textit{Symmetry}, 14(10), 1984. doi:10.3390/sym14101984.
 \bibitem{meissner2004} Meissner, K. A. (2004). Black-hole entropy in loop quantum gravity. \textit{Classical and Quantum Gravity}, 21(22), 5245--5251. doi:10.1088/0264-9381/21/22/015.
-\bibitem{gaztanaga2021} Gazta\~naga, E., \& Fosalba, P. (2021). Boundary conditions for a black hole universe. \textit{Monthly Notices of the Royal Astronomical Society}, 504(4), 5840--5853.
+\bibitem{gaztanaga2022b} Gazta\~naga, E., \& Fosalba, P. (2022). A Peek Outside Our Universe. \textit{Symmetry}, 14(2), 285. doi:10.3390/sym14020285 (arXiv:2104.00521).
 \bibitem{ashtekar2006} Ashtekar, A., Pawlowski, T., \& Singh, P. (2006). Quantum nature of the Big Bang: Improved dynamics. \textit{Physical Review D}, 74(8), 084003.
 \bibitem{ashtekar2011} Ashtekar, A., \& Singh, P. (2011). Loop quantum cosmology: a status report. \textit{Classical and Quantum Gravity}, 28(21), 213001.
 \bibitem{corichi2012} Corichi, A., \& Wilson-Ewing, E. (2012). Surface terms, quantum fluctuations, and the LQC bounce. \textit{Physical Review D}, 86(6), 064029.
 \bibitem{planck2018} Planck Collaboration. (2020). Planck 2018 results. VI. Cosmological parameters. \textit{Astronomy \& Astrophysics}, 641, A6.
 \bibitem{desi2024} DESI Collaboration. (2024). DESI 2024 VI: Cosmological Constraints from Measurements of Baryon Acoustic Oscillations. \textit{arXiv preprint arXiv:2404.03002}.
-\bibitem{desi2025} DESI Collaboration. (2025). DESI DR2 Cosmological Results. \textit{Physical Review D}, 112(8), 083511.
+\bibitem{desi2025} DESI Collaboration. (2025). DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints. \textit{Physical Review D}, 112(8), 083515. doi:10.1103/tr6y-kpc6.
 \bibitem{efstathiou2025} Efstathiou, G. (2025). Supernova Systematics and Dynamical Dark Energy Constraints. \textit{Monthly Notices of the Royal Astronomical Society}, 538(3), 875--889.
 \end{thebibliography}
 
