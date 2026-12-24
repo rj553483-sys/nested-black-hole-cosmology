@@ -6,6 +6,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-4A5568.svg)](LICENSE)
 [![CI](https://github.com/rj553483-sys/nested-black-hole-cosmology/actions/workflows/ci.yml/badge.svg)](https://github.com/rj553483-sys/nested-black-hole-cosmology/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610723.svg)](https://doi.org/10.5281/zenodo.25610723)
 
 > **Manuscript:** *Nested Black Hole Cosmology: A Rigorous Framework for Interior FLRW Metric Matching and Quantum Bounce Dynamics* (Version 2.1.0, Archival Preprint)
 

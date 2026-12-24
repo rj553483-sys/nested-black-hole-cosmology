@@ -9,3 +9,11 @@ version: "2.0.1"
 date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/rj553483-sys/nested-black-hole-cosmology"
+doi: "10.5281/zenodo.25610723"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25610723"
+    description: "Zenodo archive of version 2.1.0 (this version)"
+  - type: doi
+    value: "10.5281/zenodo.23961522"
+    description: "Zenodo concept DOI (all versions)"
