@@ -1,0 +1,21 @@
+{
+  "title": "nested-black-hole-cosmology: Computational Verification Suite",
+  "description": "<p>Archival computational verification suite for an interior FLRW metric matching and quantum bounce model: entropy ledger, LQC bounce, Bianchi shear, and CMB low-multipole deficit diagnostics, with manuscript sources.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Rasmussen, Jacob James",
+      "affiliation": "Chippewa Valley Technical College (STEM Division)",
+      "orcid": "0009-0009-7084-6523"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "cosmology",
+    "loop quantum cosmology",
+    "black holes",
+    "CMB",
+    "archival"
+  ],
+  "access_right": "open"
+}
