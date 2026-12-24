@@ -84,7 +84,7 @@
     },
     {
       "path": "figures/fig1_entropy_ledger_host_bounds.svg",
-      "sha256": "d6fcd71a5bf3dad8c96d97924cf97edafc03798de2402b0c2485eecf088a02c1",
+      "sha256": "b33671ff7ab4d6b9c3011351ed1565c71d54fd8a7ea5412ddef3750474b004ff",
       "bytes": 155046,
       "dataset_version": "v2.0.0",
       "data_tier": "figure",
@@ -92,7 +92,7 @@
     },
     {
       "path": "figures/fig2_lqc_quantum_bounce.svg",
-      "sha256": "c9eaac3363768b7f1b80916ed83241c5b3455a567b7a963f1253a0979bf3a4eb",
+      "sha256": "736e7e265ee478c0ecb4e54ca2ffa2b4b0795bda120bb0bd9d0263647e39295f",
       "bytes": 151076,
       "dataset_version": "v2.0.0",
       "data_tier": "figure",
@@ -100,7 +100,7 @@
     },
     {
       "path": "figures/fig3_bianchi_shear_cmb_deficit.svg",
-      "sha256": "ac685dd6dea3e07ecf06d26919dda50a57bfd7fbbb874eb958a6f91451a0740d",
+      "sha256": "de6ba7931b14d90fac5f06770bd6cd3dd5990a7ddb4168a07760613a007b7b7d",
       "bytes": 147182,
       "dataset_version": "v2.0.0",
       "data_tier": "figure",
@@ -108,7 +108,7 @@
     },
     {
       "path": "figures/fig4_curvature_desi_hawking_stability.svg",
-      "sha256": "a6d7802b63fd781fa512d5630fe4ad378fd97bcc41c7a17ca96f98eb4e4defa2",
+      "sha256": "d48d2293b263fd607a85ba799a3d0b8b6f5089730d91b44f4eaa59dd4e25c96f",
       "bytes": 171518,
       "dataset_version": "v2.0.0",
       "data_tier": "figure",

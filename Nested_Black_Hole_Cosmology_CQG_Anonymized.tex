@@ -271,6 +271,36 @@ Table~\ref{table:competing_models} provides a formal comparison between this fra
 \end{tabular}
 \end{table}
 
+\subsection{Verified Numerical Figures}\label{sec:figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_entropy_ledger_host_bounds.png}
+\caption{Cosmological entropy ledger and host black hole mass bounds computed directly from \texttt{entropy\_ledger\_calculator.py}, illustrating the Bekenstein--Hawking horizon entropy requirement ($S_{\mathrm{ext}} \ge S_{\mathrm{int}}$) and host mass bounds.}
+\label{fig:entropy_ledger}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_lqc_quantum_bounce.png}
+\caption{Loop Quantum Cosmology (LQC) effective Friedmann bounce trajectory and NEC violation computed by \texttt{lqc\_bounce\_solver.py}, showing non-singular bounce regularization at $\rho = \rho_c$ with vanishing Hubble parameter $H=0$.}
+\label{fig:lqc_bounce}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_bianchi_shear_cmb_deficit.png}
+\caption{Wald cosmic no-hair shear damping and CMB low-multipole power deficit $\Delta C_\ell / C_\ell$ versus host Kerr spin parameter $a/M$, computed by \texttt{bianchi\_shear\_integrator.py} and \texttt{cmb\_lowl\_deficit\_model.py} (noting the slow-rotation extrapolation caveat for $a/M > 0.10$).}
+\label{fig:bianchi_cmb}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig4_curvature_desi_hawking_stability.png}
+\caption{Observational curvature ($\Omega_k$) and DESI DR2 + CMB dark-energy Bayesian model comparison ($\ln B_{10} = -1.02$) alongside Hawking evaporation stability bounds across the host mass spectrum, computed by \texttt{bayesian\_model\_comparison.py} and \texttt{observational\_bounds\_check.py}.}
+\label{fig:curvature_desi}
+\end{figure}
+
 \section{Discussion \& Conclusion}\label{sec:conclusion}
 Nested black hole cosmology establishes a mathematically self-consistent, falsifiable architecture for cosmological expansion that unifies general relativity metric matching, Loop Quantum Cosmology bounce mechanics, Wald shear isotropization, and Bekenstein--Hawking thermodynamics into a coherent framework.
 
