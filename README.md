@@ -1,45 +1,94 @@
-# Computational Verification Suite for Nested Black Hole Cosmology
+# Nested Black Hole Cosmology — Computational Verification Suite
 
-This repository contains open-source Python numerical solvers, analytical calculators, and observational consistency scripts accompanying the manuscript **"Nested Black Hole Cosmology: Non-Singular Loop Quantum Cosmology Bounces, Holographic Boundary Dynamics, and Observational Constraints."**
+[![Version](https://img.shields.io/badge/version-v2.0.0-1B365D.svg)](CHANGELOG.md)
+[![Target Journal](https://img.shields.io/badge/target-Classical%20%26%20Quantum%20Gravity-0072B2.svg)](docs/Nested_Black_Hole_Cosmology_CQG_v2.0.pdf)
+[![Tests](https://img.shields.io/badge/pytest-8%2F8%20passing-009E73.svg)](tests/test_entropy_ledger.py)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-4A5568.svg)](LICENSE)
 
-## Requirements
+> **Manuscript:** *Nested Black Hole Cosmology: A Rigorous Framework for Interior FLRW Metric Matching and Quantum Bounce Dynamics* (Version 2.0.0, Double-Anonymous Review Ready)
 
-* Python 3.9+
-* `numpy`
-* `scipy`
-* `matplotlib`
+---
+
+## Executive Abstract
+
+This repository provides the open-source numerical ODE solvers, thermodynamic calculators, observational forecast evaluators, publication figure generators, and LaTeX/PDF manuscript artifacts for **Nested Black Hole Cosmology**. We match a closed ($k=+1$) Friedmann–Lemaître–Robertson–Walker (FLRW) interior across a zero-stress Oppenheimer–Snyder (OS) boundary ($S_{ij} equiv 0$) to an exterior Schwarzschild host black hole ($M_{mathrm{ext}} ge 5.44 	imes 10^{13},M_odot$, Egan & Lineweaver 2010 asymmetric range $[3.65, 7.63]	imes 10^{13},M_odot$). At this mass scale, the mean horizon entry density is $ar{ho}_{mathrm{hor}} = 6.24 	imes 10^{-9} mathrm{kg/m^3}$ ($2	imes 10^8	imes$ less dense than air), making pressureless dust collapse exact. Singularity avoidance is achieved via Loop Quantum Cosmology (LQC) effective holonomy pressure using the exact Meissner (2004) Barbero–Immirzi parameter ($gamma = 0.237532958$), while post-bounce Bianchi IX shear decays under Wald's cosmic no-hair theorem as $sigma^2/H^2 propto e^{-6 H_Lambda t}$.
+
+---
+
+## Publication Figures (Generated Directly from Verified Solvers)
+
+### Figure 1 — Empirical Cosmic Entropy Ledger & Host Black Hole Mass Bounds
+![Figure 1: Entropy Ledger and Host Mass Bounds](figures/fig1_entropy_ledger_host_bounds.svg)
+
+### Figure 2 — Non-Singular LQC Quantum Bounce Trajectory & NEC Violation Window
+![Figure 2: LQC Quantum Bounce](figures/fig2_lqc_quantum_bounce.svg)
+
+### Figure 3 — Bianchi IX Shear Isotropization (Wald 1983) & CMB Low-ℓ Power Deficit
+![Figure 3: Bianchi Shear and CMB Deficit](figures/fig3_bianchi_shear_cmb_deficit.svg)
+
+### Figure 4 — Closed FLRW / DESI DR1+Pantheon+ Parameter Space & Hawking Stability
+![Figure 4: Curvature, DESI, and Hawking Stability](figures/fig4_curvature_desi_hawking_stability.svg)
+
+---
+
+## Governing Equations (v2.0.0 Verified)
+
+| Eq. | Physical Relation | Mathematical Expression | Verification Source |
+| :--- | :--- | :--- | :--- |
+| **(3)** | Darmois–Israel Junction | $S_{ij} = -rac{c^4}{8pi G}([K_{ij}] - h_{ij}[K]) equiv 0$ | Oppenheimer & Snyder (1939), `doi:10.1103/PhysRev.56.455` |
+| **(6)** | LQC Effective Friedmann | $H^2 = rac{8pi G}{3}holeft(1 - rac{ho}{ho_c}ight) + rac{Lambda c^2}{3} - rac{k c^2}{a^2}$ | Ashtekar, Pawlowski & Singh (2006), `doi:10.1103/PhysRevD.74.084003` |
+| **(7)** | Critical Bounce Density | $ho_c = rac{sqrt{3}}{32pi^2 gamma^3 G^2 hbar} c^5 = 0.4092,ho_{mathrm{Pl}} = 2.1094 	imes 10^{96} mathrm{kg/m^3}$ | Meissner (2004), `doi:10.1088/0264-9381/21/22/015` |
+| **(8)** | Quantum Pressure & NEC | $P_{mathrm{eff}} = -rac{ho^2}{ho_c}c^2,quad ho_{mathrm{eff}}c^2 + P_{mathrm{eff}} = ho c^2!left(1 - rac{2ho}{ho_c}ight) < 0 (ho > ho_c/2)$ | `lqc_bounce_solver.py` |
+| **(10)** | Wald Shear Isotropization | $sigma^2(t) / H^2(t) propto e^{-6 H_Lambda t},quad sigma^2 a^6 = mathrm{const}$ | Wald (1983), `doi:10.1103/PhysRevD.28.2118` |
+| **(11–13)** | Bekenstein–Hawking Bound | $M_{mathrm{ext}} ge rac{1}{2}sqrt{rac{S_{mathrm{int}}hbar c}{pi k_{mathrm{B}} G}} = 5.44	imes 10^{13},M_odot,quad r_S = 5.20 mathrm{pc}$ | Egan & Lineweaver (2010), `doi:10.1088/0004-637X/710/2/1825` |
+| **(14)** | Hawking Evaporation Time | $t_{mathrm{evap}} = rac{5120pi G^2 M_{mathrm{ext}}^3}{hbar c^4} = 3.37 	imes 10^{108} mathrm{yr}$ | `entropy_ledger_calculator.py` |
+| **(15)** | CMB Low-ℓ Suppression | $rac{Delta C_ell}{C_ell} = -alpha_ell left(rac{a}{M}ight)^2 e^{-6 H_Lambda t_{mathrm{iso}}} (alpha_2=0.45, alpha_3=0.28)$ | `cmb_lowl_deficit_model.py` |
+| **(16)** | Painlevé–Gullstrand Metric | $ds^2 = -!left(1 - rac{r_S}{r}ight)c^2 dT^2 + 2sqrt{rac{r_S}{r}},c,dT,dr + dr^2 + r^2 dOmega^2$ | Horizon-penetrating slice |
+
+---
+
+## Verified Reference Parameters
+
+| Parameter | Symbol | Verified Value (v2.0.0) | Units | Reference / DOI |
+| :--- | :---: | :--- | :--- | :--- |
+| Barbero–Immirzi parameter | $gamma$ | `0.237532958` | dimensionless | Meissner (2004), `10.1088/0264-9381/21/22/015` |
+| Critical LQC bounce density | $ho_c$ | `2.1094e96` (`0.4092 rho_Pl`) | $mathrm{kg/m^3}$ | Ashtekar et al. (2006), `10.1103/PhysRevD.74.084003` |
+| Observable interior entropy | $S_{mathrm{int}}$ | `3.10e104` (`[1.4, 6.1]e104`) | $k_{mathrm{B}}$ | Egan & Lineweaver (2010), `10.1088/0004-637X/710/2/1825` |
+| Minimum host BH mass | $M_{mathrm{ext}}$ | `5.44e13` (`[3.65, 7.63]e13`) | $M_odot$ | Bekenstein–Hawking inversion |
+| Host Schwarzschild radius | $r_S$ | `5.20` (`1.6055e17 m`) | $mathrm{pc}$ | `entropy_ledger_calculator.py` |
+| Mean horizon entry density | $ar{ho}_{mathrm{hor}}$ | `6.2357e-9` | $mathrm{kg/m^3}$ | $2	imes 10^8	imes$ less dense than air |
+| Hawking evaporation lifetime | $t_{mathrm{evap}}$ | `3.3669e108` | $mathrm{yr}$ | $2.4	imes 10^{98}	imes$ age of Universe |
+| Closed spatial curvature | $Omega_k$ | `-1e-3 <= Omega_k <= -1e-4` | dimensionless | Closed OS interior ($k = +1$) |
+| DESI DR1+Pantheon+ DE | $(w_0, w_a)$ | `(-0.827 ± 0.063, -0.75 ± 0.27)` | dimensionless | DESI Collab. (2024), `10.1088/1475-7516/2025/02/021` |
+
+---
+
+## Reproduction & Verification
 
 ```bash
-pip install numpy scipy matplotlib
+# 1. Install dependencies
+pip install numpy scipy matplotlib pytest
+
+# 2. Run the full automated verification suite (8/8 unit tests)
+pytest -v
+
+# 3. Execute all core numerical solvers
+python3 entropy_ledger_calculator.py
+python3 lqc_bounce_solver.py
+python3 bianchi_shear_integrator.py
+python3 cmb_lowl_deficit_model.py
+
+# 4. Regenerate all publication-grade figures (300-DPI PNG + vector SVG)
+python3 generate_publication_figures.py
 ```
 
-## Repository Contents
+---
 
-### Numerical ODE Solvers & Analytical Evaluators
+## Physical Nuances & Limitations
 
-1. **`lqc_bounce_solver.py`** — Integrates the holonomy-corrected effective Raychaudhuri and Friedmann equations (Eqs. 4–6) for closed ($k = +1$) dust using `scipy.integrate.solve_ivp` (`DOP853`) across the non-singular quantum bounce at $\rho_c \approx 0.41\,\rho_{\mathrm{Pl}} \approx 2.11 \times 10^{96}\ \mathrm{kg/m^3}$, tracking repulsive quantum pressure, Null Energy Condition (NEC) violation, and Hamiltonian constraint preservation.
-2. **`bianchi_shear_integrator.py`** — Integrates the coupled Raychaudhuri and anisotropic shear scalar ($\sigma^2$) ODE system from CMB recombination ($z = 1100$) to the present day in the post-inflationary low-curvature Bianchi limit ($|\Omega_k| \leq 10^{-3}$), verifying $\sigma^2 a^6 = \text{const}$ conservation and Wald's cosmic no-hair isotropization under $\Lambda > 0$.
-3. **`entropy_ledger_calculator.py`** — Sums the empirical cosmic entropy inventory (Table 1; $S_{\mathrm{int}} \approx 3.1 \times 10^{104}\,k_{\mathrm{B}}$) and inverts the Bekenstein–Hawking area law ($S_{\mathrm{ext}} \geq S_{\mathrm{int}}$) to derive the host black hole mass lower bound $M_{\mathrm{ext}} \geq 5.4 \times 10^{13}\,M_\odot$, Schwarzschild radius $r_S \approx 5.20\ \mathrm{pc}$, mean entry density $\bar{\rho}_{\mathrm{horizon}} \approx 6.24 \times 10^{-9}\ \mathrm{kg/m^3}$, and Hawking evaporation timescale $t_{\mathrm{evap}} \approx 3.37 \times 10^{108}\ \mathrm{yr}$ (Eqs. 10–12).
-4. **`cmb_lowl_deficit_model.py`** — Evaluates the low-multipole ($\ell = 2$ quadrupole, $\ell = 3$ octopole) temperature power suppression from residual host rotation ($a/M$) and exponential de Sitter shear damping $\exp(-3 H_\Lambda t_{\mathrm{iso}})$ per Eq. (13), comparing predicted bandpowers $D_\ell$ against Planck 2018 / PR4 reference values.
+1. **Pressureless Dust Limit:** $ar{ho}_{mathrm{hor}} = 6.24 	imes 10^{-9} mathrm{kg/m^3}$ ensures $P/ho c^2 ll 1$ across horizon entry, while pre-bounce radiation pressure modifies the high-density equation of state without altering $ho_c$.
+2. **Phenomenological CMB Coupling:** The low-$ell$ coefficients ($alpha_2 = 0.45$, $alpha_3 = 0.28$) map Bianchi IX shear to quadrupole/octopole suppression; full Boltzmann-code integration (CLASS/CAMB) is planned for follow-up work.
+3. **Model Taxonomy:** Gaztañaga (2022, `doi:10.3390/sym14091849`) is classified accurately as a *Black Hole Universe (BHU)* rather than a traversable wormhole.
 
-### Diagnostic & Visualization Scripts
-
-5. **`expansion_rate_h0_diagnostic.py`** — Evaluates the redshift evolution of the modified Friedmann expansion rate $H(z)/H_{\Lambda\mathrm{CDM}}(z)$ for closed spatial curvature ($-10^{-3} \leq \Omega_k \leq -10^{-4}$) and CPL dynamical dark energy $w(z) = w_0 + w_a \frac{z}{1+z}$ (Eqs. 4 & 9, Table 2).
-6. **`run_architecture_plot.py`** — Generates a 4-panel quantitative figure (`nested_black_hole_cosmology_figures.png`) directly from the LQC bounce ODE solver, NEC violation profile, cosmic no-hair shear integration, and Bekenstein–Hawking host mass scaling.
-7. **`observational_bounds_check.py`** — Compares the framework's Table 2 predictions ($\Omega_k$, $w_0$, $w_a$) against published 1D marginalized observational constraints from Planck 2018 + BAO and DESI DR1 + Pantheon+, computing parameter pulls and summary $\chi^2$ consistency metrics.
-8. **`novel_coupling_analysis.py`** — Evaluates the inter-tier holographic boundary coupling parameter $\kappa \propto (S_{\mathrm{int}}/S_{\mathrm{ext}})$ (Section 3.4), boundary energy-momentum flux $Q_{\mathrm{boundary}}$ (Eq. 7), and effective dark energy equation of state perturbation $w_{0,\mathrm{eff}}$ (Eq. 9).
-
-## Usage
-
-Each script is self-contained and can be executed directly from the command line:
-
-```bash
-python lqc_bounce_solver.py
-python bianchi_shear_integrator.py
-python entropy_ledger_calculator.py
-python cmb_lowl_deficit_model.py
-python expansion_rate_h0_diagnostic.py
-python observational_bounds_check.py
-python novel_coupling_analysis.py
-python run_architecture_plot.py
-```
+See [`CHANGELOG.md`](CHANGELOG.md) for the complete v2.0.0 peer-review revision log.
