@@ -8,6 +8,8 @@
 
 > **Manuscript:** *Nested Black Hole Cosmology: A Rigorous Framework for Interior FLRW Metric Matching and Quantum Bounce Dynamics* (Version 2.0.0, Double-Anonymous Review Ready)
 
+> **Repository Status: Archival Preprint / Working Repository.** This repository preserves the v2.0.0 manuscript and verification suite as an archival preprint and working record. It is **not** a *Classical and Quantum Gravity* (CQG) submission or resubmission target: a covariant perturbation theory treatment of the interior FLRW matching would be required before any CQG submission.
+
 ---
 
 ## Executive Abstract
