@@ -1,6 +1,6 @@
 # Nested Black Hole Cosmology
 
-> **Author (Repository Metadata Only — Manuscript PDF Kept Strictly Double-Anonymous):** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523))
+> **Author (Repository Metadata Only — Manuscript PDF Kept Strictly Double-Anonymous):** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523))
 > **Supersession Notice:** Release v2.1.0 (December 24, 2026) supersedes earlier v1.0.x / Version 24 archival drafts, incorporating the exact bayesian_model_comparison.py DESI DR2+CMB evaluation (ln B_10 = -1.02), Lambda = 0 junction caveat, and slow-rotation extrapolation bounds. — Computational Verification Suite
 
 [![Version](https://img.shields.io/badge/version-v2.1.0-1B365D.svg)](CHANGELOG.md)
