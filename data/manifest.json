@@ -13,7 +13,7 @@
     "figure": "Committed vector figure generated from the solvers."
   },
   "notes": [
-    "This repository contains no external observational dataset files: all numerical inputs are constants embedded in the solver sources, and comparisons use published summary values.",
+    "This repository contains no raw observational dataset files (no chains, likelihoods, or catalogs). data/peer_benchmarks.json stores published summary constraints (Planck 2018 VI, Pantheon+ 2022, DESI DR1/DR2) transcribed from the cited papers; other numerical inputs are constants embedded in the solver sources.",
     "data_tier: no entry is raw observational data.",
     "Validity boundary: covariant perturbation theory of the interior FLRW matching is not implemented; archival preprint / working repository."
   ],
@@ -105,6 +105,14 @@
       "dataset_version": "v2.0.0",
       "data_tier": "figure",
       "description": "Figure 4 vector output."
+    },
+    {
+      "path": "data/peer_benchmarks.json",
+      "sha256": "acd05dadb14c5eeb6fea22d45e5732613b2135c483a2fd4c2ddd71b3e7637a72",
+      "bytes": 11400,
+      "dataset_version": "v2.0.0",
+      "data_tier": "summary",
+      "description": "Published summary constraints (central values, 68% errors, DOIs, table/equation locations) from Planck 2018 VI, Pantheon+ (Brout et al. 2022), DESI DR1 (2024) and DESI DR2 (2025); used by tests/test_peer_benchmarks.py."
     }
   ]
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## Peer Benchmark Dataset Integration - 2026-12-24
+
+- Added `data/peer_benchmarks.json`: published summary constraints (central values, 68% errors, DOIs, table/equation locations) transcribed from Planck 2018 VI (doi:10.1051/0004-6361/201833910; TT,TE,EE+lowE+lensing H0, Omega_m, Omega_Lambda, n_s, tau, plus Omega_K from Eqs. 46b-47b), Pantheon+ cosmological constraints (Brout et al. 2022, doi:10.3847/1538-4357/ac8e04), DESI DR1 BAO (doi:10.1088/1475-7516/2025/02/021) and DESI DR2 BAO (doi:10.1103/tr6y-kpc6). Summary values only; no raw data.
+- Added `tests/test_peer_benchmarks.py` (13 tests): schema/DOI/physical-bound checks, consistency of `observational_bounds_check.py` with the published values, and an exact residual/pull report of the repository background values against the published constraints. Tensions are reported, not hidden (e.g. H0 = 67.4 vs Pantheon+ & SH0ES 73.6 +/- 1.1 is -5.64 sigma; Omega_k = -0.0005 vs DESI DR2 BAO+CMB 0.0023 +/- 0.0011 is -2.55 sigma).
+- Updated `data/manifest.json` (new summary entry; note corrected to reflect the published-constraint file).
+- Validity boundary unchanged: archival preprint / working repository; covariant perturbation theory of the interior FLRW matching is required before any CQG submission.
+
 ## Repository Metadata Polish - 2026-12-24
 
 - Added live GitHub Actions CI badge to `README.md`.

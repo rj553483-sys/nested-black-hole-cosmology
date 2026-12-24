@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "nested-black-hole-cosmology",
+  "generated": "2026-12-24",
+  "data_tier": "summary",
+  "description": "Published summary constraints (marginalised posterior means and 68% intervals) transcribed from peer-reviewed observational cosmology papers. These are NOT raw data products (no chains, likelihoods, or catalogs). All values were transcribed from the arXiv versions of the cited papers listed in 'sources'.",
+  "validity_boundary": "Archival preprint / working repository. Covariant perturbation theory of the interior FLRW matching is not implemented and would be required before any Classical and Quantum Gravity (CQG) submission. Comparisons below are background-level parameter comparisons only.",
+  "sources": {
+    "planck2018_VI": {
+      "citation": "Planck Collaboration (Aghanim et al.), Planck 2018 results. VI. Cosmological parameters, A&A 641, A6 (2020)",
+      "doi": "10.1051/0004-6361/201833910",
+      "arxiv": "1807.06209"
+    },
+    "pantheonplus_2022": {
+      "citation": "Brout et al., The Pantheon+ Analysis: Cosmological Constraints, ApJ 938, 110 (2022)",
+      "doi": "10.3847/1538-4357/ac8e04",
+      "arxiv": "2202.04077"
+    },
+    "desi_dr1_2024": {
+      "citation": "DESI Collaboration (Adame et al.), DESI 2024 VI: Cosmological Constraints from the Measurements of Baryon Acoustic Oscillations, JCAP 02 (2025) 021",
+      "doi": "10.1088/1475-7516/2025/02/021",
+      "arxiv": "2404.03002"
+    },
+    "desi_dr2_2025": {
+      "citation": "DESI Collaboration, DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints, Phys. Rev. D 112, 083515 (2025)",
+      "doi": "10.1103/tr6y-kpc6",
+      "arxiv": "2503.14738",
+      "note": "The manuscript bibliography lists this paper as Phys. Rev. D 112(8), 083511; the arXiv journal reference and DOI metadata give 112, 083515 with DOI 10.1103/tr6y-kpc6."
+    }
+  },
+  "constraints": [
+    {
+      "id": "planck2018_H0",
+      "source": "planck2018_VI",
+      "dataset": "Planck TT,TE,EE+lowE+lensing",
+      "model": "base LambdaCDM",
+      "parameter": "H0",
+      "units": "km/s/Mpc",
+      "value": 67.36,
+      "err_plus": 0.54,
+      "err_minus": 0.54,
+      "location": "Table 2"
+    },
+    {
+      "id": "planck2018_Omega_m",
+      "source": "planck2018_VI",
+      "dataset": "Planck TT,TE,EE+lowE+lensing",
+      "model": "base LambdaCDM",
+      "parameter": "Omega_m",
+      "units": "dimensionless",
+      "value": 0.3153,
+      "err_plus": 0.0073,
+      "err_minus": 0.0073,
+      "location": "Table 2"
+    },
+    {
+      "id": "planck2018_Omega_Lambda",
+      "source": "planck2018_VI",
+      "dataset": "Planck TT,TE,EE+lowE+lensing",
+      "model": "base LambdaCDM",
+      "parameter": "Omega_Lambda",
+      "units": "dimensionless",
+      "value": 0.6847,
+      "err_plus": 0.0073,
+      "err_minus": 0.0073,
+      "location": "Table 2"
+    },
+    {
+      "id": "planck2018_n_s",
+      "source": "planck2018_VI",
+      "dataset": "Planck TT,TE,EE+lowE+lensing",
+      "model": "base LambdaCDM",
+      "parameter": "n_s",
+      "units": "dimensionless",
+      "value": 0.9649,
+      "err_plus": 0.0042,
+      "err_minus": 0.0042,
+      "location": "Table 2"
+    },
+    {
+      "id": "planck2018_tau",
+      "source": "planck2018_VI",
+      "dataset": "Planck TT,TE,EE+lowE+lensing",
+      "model": "base LambdaCDM",
+      "parameter": "tau",
+      "units": "dimensionless",
+      "value": 0.0544,
+      "err_plus": 0.0073,
+      "err_minus": 0.0073,
+      "location": "Table 2"
+    },
+    {
+      "id": "planck2018_Omega_K_cmb_only",
+      "source": "planck2018_VI",
+      "dataset": "Planck TT,TE,EE+lowE",
+      "model": "LambdaCDM+Omega_K",
+      "parameter": "Omega_k",
+      "units": "dimensionless",
+      "value": -0.044,
+      "err_plus": 0.018,
+      "err_minus": 0.015,
+      "location": "Eq. (46b)"
+    },
+    {
+      "id": "planck2018_Omega_K_lensing",
+      "source": "planck2018_VI",
+      "dataset": "Planck TT,TE,EE+lowE+lensing",
+      "model": "LambdaCDM+Omega_K",
+      "parameter": "Omega_k",
+      "units": "dimensionless",
+      "value": -0.0106,
+      "err_plus": 0.0065,
+      "err_minus": 0.0065,
+      "location": "Eq. (47a)"
+    },
+    {
+      "id": "planck2018_Omega_K_BAO",
+      "source": "planck2018_VI",
+      "dataset": "Planck TT,TE,EE+lowE+lensing+BAO",
+      "model": "LambdaCDM+Omega_K",
+      "parameter": "Omega_k",
+      "units": "dimensionless",
+      "value": 0.0007,
+      "err_plus": 0.0019,
+      "err_minus": 0.0019,
+      "location": "Eq. (47b)"
+    },
+    {
+      "id": "pantheonplus_Omega_m",
+      "source": "pantheonplus_2022",
+      "dataset": "Pantheon+ & SH0ES",
+      "model": "Flat LambdaCDM",
+      "parameter": "Omega_m",
+      "units": "dimensionless",
+      "value": 0.334,
+      "err_plus": 0.018,
+      "err_minus": 0.018,
+      "location": "Table 3"
+    },
+    {
+      "id": "pantheonplus_Omega_Lambda",
+      "source": "pantheonplus_2022",
+      "dataset": "Pantheon+ & SH0ES",
+      "model": "Flat LambdaCDM",
+      "parameter": "Omega_Lambda",
+      "units": "dimensionless",
+      "value": 0.666,
+      "err_plus": 0.018,
+      "err_minus": 0.018,
+      "location": "Table 3"
+    },
+    {
+      "id": "pantheonplus_H0",
+      "source": "pantheonplus_2022",
+      "dataset": "Pantheon+ & SH0ES",
+      "model": "Flat LambdaCDM",
+      "parameter": "H0",
+      "units": "km/s/Mpc",
+      "value": 73.6,
+      "err_plus": 1.1,
+      "err_minus": 1.1,
+      "location": "Table 3",
+      "note": "H0 is set by the SH0ES Cepheid calibration of the Pantheon+ distance ladder."
+    },
+    {
+      "id": "pantheonplus_nonflat_Omega_m",
+      "source": "pantheonplus_2022",
+      "dataset": "Pantheon+ & SH0ES",
+      "model": "LambdaCDM (curvature free)",
+      "parameter": "Omega_m",
+      "units": "dimensionless",
+      "value": 0.306,
+      "err_plus": 0.057,
+      "err_minus": 0.057,
+      "location": "Table 3"
+    },
+    {
+      "id": "desi_dr1_Omega_m_bao",
+      "source": "desi_dr1_2024",
+      "dataset": "DESI DR1 BAO",
+      "model": "Flat LambdaCDM",
+      "parameter": "Omega_m",
+      "units": "dimensionless",
+      "value": 0.295,
+      "err_plus": 0.015,
+      "err_minus": 0.015,
+      "location": "Eq. (4.1), Table 3"
+    },
+    {
+      "id": "desi_dr1_H0_bbn_theta",
+      "source": "desi_dr1_2024",
+      "dataset": "DESI DR1 BAO + BBN + theta_*",
+      "model": "Flat LambdaCDM",
+      "parameter": "H0",
+      "units": "km/s/Mpc",
+      "value": 68.52,
+      "err_plus": 0.62,
+      "err_minus": 0.62,
+      "location": "Eq. (4.5), Table 3"
+    },
+    {
+      "id": "desi_dr1_Omega_m_cmb",
+      "source": "desi_dr1_2024",
+      "dataset": "DESI DR1 BAO + CMB",
+      "model": "Flat LambdaCDM",
+      "parameter": "Omega_m",
+      "units": "dimensionless",
+      "value": 0.3069,
+      "err_plus": 0.005,
+      "err_minus": 0.005,
+      "location": "Eq. (4.6), Table 3"
+    },
+    {
+      "id": "desi_dr1_H0_cmb",
+      "source": "desi_dr1_2024",
+      "dataset": "DESI DR1 BAO + CMB",
+      "model": "Flat LambdaCDM",
+      "parameter": "H0",
+      "units": "km/s/Mpc",
+      "value": 67.97,
+      "err_plus": 0.38,
+      "err_minus": 0.38,
+      "location": "Eq. (4.6), Table 3"
+    },
+    {
+      "id": "desi_dr1_Omega_K_cmb",
+      "source": "desi_dr1_2024",
+      "dataset": "DESI DR1 BAO + CMB",
+      "model": "LambdaCDM+Omega_K",
+      "parameter": "Omega_k",
+      "units": "dimensionless",
+      "value": 0.0024,
+      "err_plus": 0.0016,
+      "err_minus": 0.0016,
+      "location": "Eq. (4.10), Table 3"
+    },
+    {
+      "id": "desi_dr1_w0_pantheonplus",
+      "source": "desi_dr1_2024",
+      "dataset": "DESI DR1 BAO + CMB + PantheonPlus",
+      "model": "Flat w0waCDM",
+      "parameter": "w0",
+      "units": "dimensionless",
+      "value": -0.827,
+      "err_plus": 0.063,
+      "err_minus": 0.063,
+      "location": "Eq. (5.6)"
+    },
+    {
+      "id": "desi_dr1_wa_pantheonplus",
+      "source": "desi_dr1_2024",
+      "dataset": "DESI DR1 BAO + CMB + PantheonPlus",
+      "model": "Flat w0waCDM",
+      "parameter": "wa",
+      "units": "dimensionless",
+      "value": -0.75,
+      "err_plus": 0.29,
+      "err_minus": 0.25,
+      "location": "Eq. (5.6)",
+      "note": "observational_bounds_check.py uses a symmetric +/-0.27 for this asymmetric interval."
+    },
+    {
+      "id": "desi_dr2_Omega_m_bao",
+      "source": "desi_dr2_2025",
+      "dataset": "DESI DR2 BAO",
+      "model": "Flat LambdaCDM",
+      "parameter": "Omega_m",
+      "units": "dimensionless",
+      "value": 0.2975,
+      "err_plus": 0.0086,
+      "err_minus": 0.0086,
+      "location": "Eq. (17), Table V"
+    },
+    {
+      "id": "desi_dr2_Omega_m_cmb",
+      "source": "desi_dr2_2025",
+      "dataset": "DESI DR2 BAO + CMB",
+      "model": "Flat LambdaCDM",
+      "parameter": "Omega_m",
+      "units": "dimensionless",
+      "value": 0.3027,
+      "err_plus": 0.0036,
+      "err_minus": 0.0036,
+      "location": "Eq. (21), Table V"
+    },
+    {
+      "id": "desi_dr2_H0_cmb",
+      "source": "desi_dr2_2025",
+      "dataset": "DESI DR2 BAO + CMB",
+      "model": "Flat LambdaCDM",
+      "parameter": "H0",
+      "units": "km/s/Mpc",
+      "value": 68.17,
+      "err_plus": 0.28,
+      "err_minus": 0.28,
+      "location": "Eq. (21), Table V"
+    },
+    {
+      "id": "desi_dr2_Omega_K_cmb",
+      "source": "desi_dr2_2025",
+      "dataset": "DESI DR2 BAO + CMB",
+      "model": "LambdaCDM+Omega_K",
+      "parameter": "Omega_k",
+      "units": "dimensionless",
+      "value": 0.0023,
+      "err_plus": 0.0011,
+      "err_minus": 0.0011,
+      "location": "Table V (listed as 10^3 Omega_K = 2.3 +/- 1.1)"
+    },
+    {
+      "id": "desi_dr2_w0_pantheonplus",
+      "source": "desi_dr2_2025",
+      "dataset": "DESI DR2 BAO + CMB + Pantheon+",
+      "model": "Flat w0waCDM",
+      "parameter": "w0",
+      "units": "dimensionless",
+      "value": -0.838,
+      "err_plus": 0.055,
+      "err_minus": 0.055,
+      "location": "Eq. (26), Table V"
+    },
+    {
+      "id": "desi_dr2_wa_pantheonplus",
+      "source": "desi_dr2_2025",
+      "dataset": "DESI DR2 BAO + CMB + Pantheon+",
+      "model": "Flat w0waCDM",
+      "parameter": "wa",
+      "units": "dimensionless",
+      "value": -0.62,
+      "err_plus": 0.22,
+      "err_minus": 0.19,
+      "location": "Table V"
+    }
+  ],
+  "model_outputs_compared": {
+    "note": "Representative nested-BH background values used by the repository solvers. H0, Omega_m, Omega_Lambda are Planck-2018-like inputs (not predictions); Omega_k, w0, wa are the Table 2 representative values used in expansion_rate_h0_diagnostic.py.",
+    "H0_km_s_Mpc": {
+      "value": 67.4,
+      "origin": "expansion_rate_h0_diagnostic.H0_KM_S_MPC (input)"
+    },
+    "Omega_m": {
+      "value": 0.315,
+      "origin": "expansion_rate_h0_diagnostic.OMEGA_M0 (input)"
+    },
+    "Omega_Lambda_flat": {
+      "value": 0.685,
+      "origin": "novel_coupling_analysis.Omega_L0 (input)"
+    },
+    "Omega_k": {
+      "value": -0.0005,
+      "origin": "expansion_rate_h0_diagnostic.e_nested_bh default (midpoint of [-1e-3, -1e-4])"
+    },
+    "w0": {
+      "value": -0.95,
+      "origin": "expansion_rate_h0_diagnostic.e_nested_bh default"
+    },
+    "wa": {
+      "value": -0.2,
+      "origin": "expansion_rate_h0_diagnostic.e_nested_bh default"
+    },
+    "not_predicted_by_repository": [
+      "n_s",
+      "tau"
+    ]
+  }
+}
