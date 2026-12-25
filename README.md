@@ -1,15 +1,22 @@
 # Nested Black Hole Cosmology
 
+## Scope & Limitations
+
+> **(a) Claim tested:** internal consistency of Oppenheimer–Snyder / Darmois–Israel interior matching for idealized pressureless dust, an LQC mini-superspace bounce, Wald shear decay, and the Bekenstein–Hawking entropy bound used for the host-mass estimate.  
+> **(b) Not proven:** no covariant perturbation theory, no Boltzmann/MCMC likelihood, and no resolution of the black hole information paradox; the boundary coupling κ is phenomenological, and the CMB low-ℓ estimate is a phenomenological model.  
+> **(c) Would falsify it:** a derivation showing the junction matching fails for the stated dust conditions, or observational CMB/BAO analyses that exclude the phenomenological low-ℓ and curvature ranges discussed in the manuscript.  
+
+
 > **Author (Repository Metadata Only — Manuscript PDF Kept Strictly Double-Anonymous):** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA (ORCID: [0009-0009-7084-6523](https://orcid.org/0009-0009-7084-6523))
 > **Supersession Notice:** Release v2.1.0 (December 24, 2026) supersedes earlier v1.0.x / Version 24 archival drafts, incorporating the exact bayesian_model_comparison.py DESI DR2+CMB evaluation (ln B_10 = -1.02), Lambda = 0 junction caveat, and slow-rotation extrapolation bounds. — Computational Verification Suite
 
-[![Version](https://img.shields.io/badge/version-v2.1.0-1B365D.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.1.1-1B365D.svg)](CHANGELOG.md)
 [![Target Journal](https://img.shields.io/badge/status-Archival%20Preprint-0072B2.svg)](Nested_Black_Hole_Cosmology_CQG_Anonymized.tex)
 [![Tests](https://img.shields.io/badge/pytest-28%2F28%20passing-009E73.svg)](tests/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-4A5568.svg)](LICENSE)
 [![CI](https://github.com/rj553483-sys/nested-black-hole-cosmology/actions/workflows/ci.yml/badge.svg)](https://github.com/rj553483-sys/nested-black-hole-cosmology/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610723.svg)](https://doi.org/10.5281/zenodo.25610723) | Concept DOI: [10.5281/zenodo.23961522](https://doi.org/10.5281/zenodo.23961522)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23961522.svg)](https://doi.org/10.5281/zenodo.23961522) | Concept DOI: [10.5281/zenodo.23961522](https://doi.org/10.5281/zenodo.23961522)
 
 > **Manuscript:** *Nested Black Hole Cosmology: A Rigorous Framework for Interior FLRW Metric Matching and Quantum Bounce Dynamics* (Version 2.1.0, Archival Preprint)
 
@@ -25,7 +32,7 @@
 > 3. The holographic boundary-flux script (`novel_coupling_analysis.py`) yields **$w_{0,\mathrm{eff}} = -1.000000$** ($\Delta w_0 \le 4.6 \times 10^{-15}$, the exact $\Lambda$CDM limit) at astrophysical accretion rates; the CPL values $(w_0 = -0.95, w_a = -0.20)$ in `expansion_rate_h0_diagnostic.py` are phenomenological representative inputs, not derived outputs.
 > 4. Published observational constraints are stored as 25 verified summary values in [`data/peer_benchmarks.json`](data/peer_benchmarks.json) (checksummed in [`data/manifest.json`](data/manifest.json)); no raw observational catalogs or full MCMC chains are included.
 
-> **Licensing:** Source code (Python, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under MIT.
+> **Licensing:** Source code (Python, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are licensed under CC BY 4.0 ([`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt)).
 
 ## Executive Abstract
 

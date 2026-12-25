@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.1.1 — 2026-12-24 (Batch 2 checklist)
+
+- Kept the manuscript double-anonymous. Removed "Zenodo / GitHub" and "repository diagnostics" wording from the TeX/PDF. Dialed back "emerge naturally" and information-paradox resolution claims to the idealized dust junction result and a phenomenological LQC mini-superspace discussion. Added REPRODUCIBILITY.md, LICENSE-CC-BY-4.0.txt, and a README Scope & Limitations box.
+
+
 ## Manuscript Referee-Point Clarifications & Duplicate Removal - 2026-12-24
 
 - **Removed duplicate 01_Nested_Black_Hole_Cosmology_CQG_Anonymized.tex:** stale duplicate of the manuscript that still carried the retired coupling statement kappa proportional to A_ext^-1. Removed from tracking; the historical entry below that references it is retained for provenance. tests/test_bayesian_model_comparison.py no longer reads the removed file.
